@@ -1,5 +1,5 @@
 ---
-import { company, specializations, services, serviceCategories, locations, galleryImages, usps } from '@/lib/data';
+import { company, specializations, services, serviceCategories, locations, galleryImages, usps, packages } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import LeadForm from '@/components/LeadForm.astro';
@@ -119,12 +119,61 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
     </div>
   </section>
 
-  {/* SECTIE 3 — SPECIALISATIES */}
+  {/* SECTIE 3 — BEHANDELPAKKETTEN */}
+  <section id="pakketten" class="bg-[#141515] py-24 lg:py-28 border-b border-[#393b39]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="editorial-kicker mb-5">02 / BEHANDELPAKKETTEN</span>
+          <h2 class="text-3xl lg:text-5xl">Vijf pakketten. <em class="editorial-serif">Eén perfectie.</em></h2>
+        </div>
+        <p class="text-[#bebfba] max-w-md leading-relaxed text-sm lg:text-base">
+          Van een krasvrije wasbeurt tot een volledige Signature Detail met keramische coating — elk pakket wordt met dezelfde precisie uitgevoerd in onze studio in Monster.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        {packages.map((pkg) => (
+          <div
+            class:list={['flex flex-col p-6 transition-colors',
+              pkg.featured
+                ? 'bg-[#1c1d1d] border border-[#c5b69a] relative'
+                : 'bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a]']}
+          >
+            {pkg.featured && (
+              <span class="absolute top-0 right-0 -translate-y-1/2 bg-[#c5b69a] text-[#171717] text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1">Meest gekozen</span>
+            )}
+            <span class="text-[11px] font-bold tracking-[0.2em] text-[#8e8f8a]">{pkg.number}</span>
+            <h3 class="mt-3 text-xl text-[#f4f2ee] font-normal tracking-tight">{pkg.name}</h3>
+            <p class="mt-1.5 text-xs text-[#8e8f8a] leading-snug min-h-[2.5rem]">{pkg.seoTitle}</p>
+            <p class="mt-4 pt-4 border-t border-[#393b39]">
+              <span class="text-xs text-[#bebfba]">vanaf</span>
+              <span class="block text-2xl text-[#c5b69a] tracking-tight">{pkg.price}</span>
+              <span class="block text-[11px] text-[#8e8f8a] mt-0.5">incl. btw · {pkg.duration}</span>
+            </p>
+            <ul class="mt-5 space-y-2.5 flex-1">
+              {pkg.features.map((f) => (
+                <li class="flex items-start gap-2.5 text-[13px] text-[#bebfba] leading-snug">
+                  <Icon name="check" class="w-3.5 h-3.5 text-[#c5b69a] shrink-0 mt-0.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a href="/#lead-form" class="mt-6 self-start btn-outline-editorial">VRAAG OFFERTE ↗</a>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-6 text-[11px] text-[#8e8f8a]">Vanaf-prijzen, inclusief btw. Eindprijs na gratis lakdiktemeting en intake in onze studio in Monster.</p>
+    </div>
+  </section>
+
+  {/* SECTIE 4 — SPECIALISATIES */}
   <section id="specialisaties" class="bg-[#141515] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
         <div>
-          <span class="editorial-kicker mb-5">02 / SPECIALISATIES</span>
+          <span class="editorial-kicker mb-5">03 / SPECIALISATIES</span>
           <h2 class="text-3xl lg:text-5xl">Zes kerndisciplines. <em class="editorial-serif">Eén standaard.</em></h2>
         </div>
         <p class="text-[#bebfba] max-w-md leading-relaxed text-sm lg:text-base">
@@ -174,7 +223,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
   <section id="alle-diensten" class="bg-[#141515] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14">
-        <span class="editorial-kicker mb-5">03 / BEHANDELINGEN INDEX</span>
+        <span class="editorial-kicker mb-5">04 / BEHANDELINGEN INDEX</span>
         <h2 class="text-3xl lg:text-5xl">Compleet overzicht van <em class="editorial-serif">behandelingen.</em></h2>
       </div>
 
@@ -226,7 +275,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
   <section id="werkgebied" class="bg-[#191b1b] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14">
-        <span class="editorial-kicker mb-5">04 / STUDIO &amp; REGIO</span>
+        <span class="editorial-kicker mb-5">05 / STUDIO &amp; REGIO</span>
         <h2 class="text-3xl lg:text-5xl">Studio in Monster. <em class="editorial-serif">Westland &amp; Zuid-Holland.</em></h2>
       </div>
 
@@ -311,7 +360,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-end justify-between gap-6 mb-12">
         <div>
-          <span class="editorial-kicker mb-5">05 / PORTFOLIO</span>
+          <span class="editorial-kicker mb-5">06 / PORTFOLIO</span>
           <h2 class="text-3xl lg:text-5xl">Projecten in <em class="editorial-serif">beeld.</em></h2>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">

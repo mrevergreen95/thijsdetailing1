@@ -131,6 +131,91 @@ export const specializations = [
   },
 ];
 
+export interface TreatmentPackage {
+  number: string;
+  name: string;
+  seoTitle: string;
+  price: string;
+  duration: string;
+  features: string[];
+  featured?: boolean;
+}
+
+export const packages: TreatmentPackage[] = [
+  {
+    number: '01',
+    name: 'Refresh',
+    seoTitle: 'Krasvrije wasbeurt & lakdecontaminatie Monster',
+    price: '€ 129',
+    duration: '± 2 uur',
+    features: [
+      'Snow foam voorwas en 2-emmer krasvrije handwas',
+      'Velgen, wielkasten en banden dieptereiniging',
+      'Handdoekdroog met luxe microvezel',
+      'Wax-sealant (± 3 mnd bescherming)',
+      'Interieur stofzuigen en dashboardafwerking',
+    ],
+  },
+  {
+    number: '02',
+    name: 'Enhance',
+    seoTitle: '1-staps polijsten & glansherstel Westland',
+    price: '€ 279',
+    duration: '± 4 uur',
+    features: [
+      'Alles uit het Refresh pakket',
+      'Lakdecontaminatie (vliegroest, teer, kleien)',
+      '1-staps machinaal polijsten (glansherstel)',
+      'Duurzame sealant (± 6 mnd bescherming)',
+      'Interieur basisreiniging en ramen binnen/buiten',
+    ],
+  },
+  {
+    number: '03',
+    name: 'Refine',
+    seoTitle: 'Meerstaps lakcorrectie Monster',
+    price: '€ 449',
+    duration: '± 1 dag',
+    features: [
+      'Alles uit het Enhance pakket',
+      'Lakdiktemeting per paneel vóór correctie',
+      'Meerstaps machinaal polijsten (2–3 stappen)',
+      'Verwijdering van swirls, waskrassen en hologrammen',
+      'Kwaliteitssealant met deep-gloss finish',
+    ],
+  },
+  {
+    number: '04',
+    name: 'Signature Detail',
+    seoTitle: 'Complete detailing & keramische coating Zuid-Holland',
+    price: '€ 795',
+    duration: '2–3 dagen',
+    features: [
+      'Volledige meerstaps lakcorrectie',
+      'Keramische coating op lak (tot 5 jaar standtijd)',
+      'Velgencoating en remklauwcoating',
+      'Glascoating op alle ruiten',
+      'Leder gereinigd, gevoed en beschermd',
+      'Koplampen gepolijst en verzegeld',
+    ],
+    featured: true,
+  },
+  {
+    number: '05',
+    name: 'Keramische Coating',
+    seoTitle: 'SiO₂ keramische coating lak, velgen & glas',
+    price: '€ 595',
+    duration: '1–2 dagen',
+    features: [
+      'Voorbereidende 1-staps polish',
+      'SiO₂ keramische coating op de lak',
+      'Hydrofobe glascoating op alle ruiten',
+      'Keuze uit 2- of 5-jaar coating met garantie',
+      'Persoonlijk onderhoudsadvies en onderhoudskaart',
+    ],
+  },
+];
+
 export interface Location {
   slug: string;
   name: string;
