@@ -2,41 +2,32 @@
 
 ## Product intent & audience
 
-- Bedrijfswebsite voor **ABC Loodgieter** (abcloodgieter.nl), loodgietersbedrijf in Heerlen (Parkstad, Limburg). Site-taal: Nederlands. Doel: leads via aanvraagformulier, bellen en WhatsApp; nadruk op lokale SEO en 24/7 spoedservice.
-- Diensten in 5 categorieën: Lekkages & Spoedreparaties (24/7), Verstoppingen & Riolering (incl. camera-inspectie), Water- & Gasleidingen, CV-ketel & Verwarming (warmtepompen, vloerverwarming), Sanitair & Badkamer. 6 specialisaties als uitgelichte "flagship"-pagina's.
-- Contact: telefoon 0612342596, e-mail info@absloodgieter.nl (mogelijke typfout t.o.v. domein), vestiging Heerlen. Review-pagina op /review; Google-review-URL en Telegram-ID nog niet beschikbaar.
-- Geen prijzen op de site; copy richt zich op vakmanschap, snelheid en maatwerkoffertes.
+- Website voor een autodetailing-/car detailing studio in **Monster (Westland, Zuid-Holland)**; vroeger geprojecteerd als loodgieterssite (ABC Loodgieter) maar huidige code en secties zijn detailing-georiënteerd (pakketten, lakcorrectie, keramische coating, studio & regio Westland).
+- Doelgroep: particulieren die lakverzorging, polijsten en keramische coating zoeken; leads via aanvraagformulier (`/#lead-form`).
+- Kernaanbod in 5 uitgelichte behandel­pakketten (gevraagd door gebruiker): **01 Refresh, 02 Enhance, 03 Refine, 04 Signature Detail, 05 Keramische Coating** — elk met SEO-subtitel, "vanaf"-prijs en features in `src/lib/data.ts`.
 
 ## Brand personality & voice
 
-- Vakmanschap, betrouwbaarheid, snelheid; zakelijk maar benaderbaar, Nederlands.
-- "Loodgieter Heerlen" als zoekwoord-accent in hero-kop.
-- Beeldstijl: mensenloze vakwerk- en materiaalfotografie; typografisch merklogo + favicon (geen logo aangeleverd).
+- Donkere editorial stijl: serif-italic koppen, goudkleurige accenten, strakke 0px-hoeken, zwevende labels, numbered kickers ("02 / BEHANDELPAKKETTEN").
+- Premium maar zakelijk toon; "vanaf"-prijzen met disclaimer (incl. btw, eindprijs na lakdiktemeting/intake).
 
 ## Visual design & UX direction
 
-- Hero met langzaam inzoomende vakwerkfoto, meerstaps aanvraagformulier in de hero (desktop rechts, mobiel onder tekst).
-- Vaste mobiele actiebalk (Bellen + Offerte) na hero-scroll; zwevende contactbel op desktop; donkere USP-strip over de hero.
-- Specialisatiekaarten, bento-dienstenraster (inklapbare categorieën), galerij-carrousel, blogoverzicht.
-- Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB-tiles, geen API-keys of accounts) in linker vlak met merkspeld op Heerlen en kleinere spelden op 14 omliggende kernen; info-kaartjes met plaatsnaam + aanrijtijd-badge (±30 min Heerlen, 30–45 min Parkstad-ring, "Zelfde dag" buitenste kernen); klik op speld opent plaatspagina; hover op plaatsnaam-kaart licht speld op. **Geen postcode-invoerveld of formulier bij de kaart** (expliciet verwijderd). Kaart lazy-load bij scroll.
-- WhatsApp-interceptor: WhatsApp-knoppen leggen eerst naam + 06-nummer vast als lead; na formulierverzending één-tik WhatsApp-bevestiging.
-- Dienstpagina's: sticky aanvraagformulier (desktop), formulier in content (mobiel), inhoudsopgave, FAQ-accordion.
-- 15 plaatspagina's met hyperlokale content, buurten, aankomsttijd, ingebedde kaart.
+- Homepage-sectievolgorde (na laatste wijziging): Hero → USP → **Pakketten (`#pakketten`)** → Specialisaties (`#specialisaties`, doornummerd 03) → Behandelingen-index (04) → Studio & Regio (05) → Portfolio (06).
+- Pakketten-sectie: 5 kaarten (desktop naast elkaar, mobiel gestapeld), groot nummer, naam, SEO-subtitel, gouden prijsregel, 4–6 checkmark-features, gouden knop "VRAAG OFFERTE ↗" naar `#lead-form`; Signature Detail uitgelicht (donkerder vlak, gouden rand, badge "MEEST GEKOZEN").
+- Header- en footer-snelle links bevatten "Pakketten" → `/#pakketten`.
+- Bestaande patronen: `packages`-data centraal in `src/lib/data.ts`; knoppen/formulieren hergebruiken bestaande webhook-pipeline.
 
 ## Decisions, constraints & rationale
 
-- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; gebruiker vroeg webdash-template-v17. UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
-- Leads via bestaande Webdash webhook-router naar portal + notificaties; formulier comprimeert foto's in de browser, met offline-herstel en foutafhandeling.
-- SEO: unieke pagina per dienst en plaats; kruisverwijzingen diensten ↔ plaatsen ↔ blog; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, sociale deel-tags, LCP-preload hero.
-- Blog-engine met automatisch bijwerkend overzicht/sitemap; 3-4 seed-artikelen (lekkages opsporen, CV-onderhoud vóór winter, verstoppingen voorkomen).
-- Statische pagina's: Contact, Over Ons, Privacyverklaring (AVG), Algemene Voorwaarden, /review.
-- Build van alle 49 pagina's geslaagd; kaartversie geïmplementeerd zonder externe API's behalve openbare kaarttiles.
+- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; Lucide-iconen; `@/`-alias per `.bolt/prompt` (niet herhaald hier).
+- Voorgestelde pakketprijzen (gebruiker moet bevestigen): Refresh €129, Enhance €279, Refine €449, Signature Detail €795 (vlaggenschip), Keramische Coating €595. Features logisch oplopend: Refresh = wasbeurt + wax-sealant; Enhance = + decontaminatie, 1-staps polijsten, interieur; Refine = meerstaps lakcorrectie met lakdiktemeting; Signature Detail = volledige correctie + coating lak/velgen/glas + leder; Keramische Coating = SiO₂-coating met voorbereidende polish en garantie (2–5 jr).
+- SEO-subtitels per pakket met lokale keywords (Monster, Westland, Zuid-Holland) in titels; kicker-nummering van volgende secties doornummeren voor consistentie.
+- Verificatie door productiebuild; alle pagina's (±55) moeten blijven genereren.
 
 ## Open questions & assumptions
 
-- E-mailadres: info@absloodgieter.nl vs. info@abcloodgieter.nl (vermoedelijke typfout).
-- Apart WhatsApp-nummer of gewoon 0612342596?
-- Merkkleurrichting nog niet gekozen (bijv. donkerblauw + oranje vs. klassiek loodgieters-blauw).
-- Openingstijden onbekend; assumptie "24/7 bereikbaar" tot gebruiker iets anders meldt.
-- Google-review-URL en Telegram-ID ontbreken; velden blijven leeg tot aangeleverd.
-- Aanrijtijden op kaart zijn zone-aannames; wachten op correcte tijden van monteurs per plaats.
+- Zijn de voorgestelde vanaf-prijzen correct of heeft de gebruiker eigen bedragen?
+- Krijgen pakketten eigen servicepagina's/ankers, of blijft het een homepage-sectie?
+- Eerdere loodgieters-context (contactgegevens, plaatsen, kaart) is mogelijk verouderd; bevestigen of het project definitief detailing is.
+- Garantietermijn keramische coating en exacte feature-lijsten per pakket nog te bevestigen.
