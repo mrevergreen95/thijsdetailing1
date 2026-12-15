@@ -6,21 +6,21 @@ import LeadForm from '@/components/LeadForm.astro';
 import '@/styles/globals.css';
 
 const arrivalBySlug: Record<string, string> = {
-  heerlen: '± 30 min',
-  'merkstein-heerlen': '± 30 min',
-  eygelshoven: '± 30 min',
-  schaesberg: '± 30 min',
-  kerkrade: '30 – 45 min',
-  brunssum: '30 – 45 min',
-  landgraaf: '30 – 45 min',
-  hoensbroek: '30 – 45 min',
-  nuth: '30 – 45 min',
-  voerendaal: '30 – 45 min',
-  simpelveld: '30 – 45 min',
-  sittard: 'Zelfde dag',
-  vaals: 'Zelfde dag',
-  gulpen: 'Zelfde dag',
-  beekdaelen: 'Zelfde dag',
+  monster: 'Studio Monster',
+  's-gravenzande': '± 10 min',
+  poeldijk: '± 10 min',
+  naaldwijk: '± 10 min',
+  wateringen: '± 15 min',
+  honselersdijk: '± 15 min',
+  'de-lier': '± 15 min',
+  kwintsheul: '± 15 min',
+  'kijkduin-loosduinen': '± 15 min',
+  'den-haag': '± 25 min',
+  rijswijk: '± 25 min',
+  delft: '± 25 min',
+  maassluis: '± 25 min',
+  voorburg: '± 25 min',
+  'hoek-van-holland': '± 25 min',
 };
 
 const mapLatitudes = locations.map((loc) => loc.lat);
@@ -37,112 +37,114 @@ const mapPosition = (loc: typeof locations[number]) => {
 
 const initialCategory = serviceCategories[0];
 
-const title = 'Loodgieter Heerlen | ABC Loodgieter — 24/7 Spoedservice Parkstad';
-const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers. Vakwerk met garantie — vraag vandaag uw offerte aan.';
-
-// Blog posts loaded client-side from /blog.json
+const title = 'Car Detailing Monster | Thijs Detailing Zuid-Holland';
+const description = 'High-end car detailing in Monster door Thijs Detailing. Specialist in meerstaps lakcorrectie, keramische coating en interieur. Plan direct uw afspraak in.';
 ---
 
 <Layout title={title} description={description} preloadImage="/hero-bg.webp">
-  {/* HERO */}
-  <section class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
+  {/* SECTIE 1 — EDITORIAL STUDIO HERO */}
+  <section id="top" class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/hero-bg.webp" alt="Vakwerk van een loodgieter: nette koperen leidingen en gereedschap bij een moderne installatie" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
-      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.64) 100%);"></div>
+      <img src="/hero-bg.webp" alt="Donkere detailingstudio met lineaire LED-lichtreflecties over de geslepen achterzijde van een sportcoupé" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,18,18,0.92) 0%, rgba(17,18,18,0.72) 55%, rgba(17,18,18,0.88) 100%);"></div>
     </div>
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-20 lg:pb-28">
-      <div class="grid lg:grid-cols-2 gap-12 items-center justify-items-center text-center lg:text-left">
-        <div class="flex flex-col items-center lg:items-start">
-          <span class="inline-flex items-center gap-2 border text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-wider bg-brand-primary/20 border-brand-primary/50 text-white">
-            <span class="w-2 h-2 rounded-full animate-pulse bg-brand-primary"></span>
-            24/7 spoedservice in {company.city} & Parkstad
-          </span>
-          <h1 class="font-extrabold leading-[1.12] tracking-tight mb-6 text-white" style="font-size: clamp(32px, 5vw, 54px);">
-            Uw loodgieter in <span class="text-brand-primary">Heerlen</span><br />en heel Parkstad
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <span class="editorial-kicker mb-6">THIJSDETAILING — MONSTER · ZUID-HOLLAND</span>
+          <h1 style="font-size: clamp(44px, 5.8vw, 86px); line-height: 0.98; letter-spacing: -0.055em; font-weight: 400;">
+            High-end car detailing.<br /><em class="editorial-serif">Tot in perfectie.</em>
           </h1>
-          <p class="text-gray-200 text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
-            Van acute lekkage tot complete badkamerinstallatie. {company.name} levert vakwerk met garantie — snel, netjes en met een heldere maatwerkofferte vooraf.
+          <p class="text-[#bebfba] text-base sm:text-lg max-w-xl mt-6 mb-8 leading-relaxed">
+            Lakcorrectie. Keramische bescherming. Interieurverfijning. In onze detailingstudio in Monster brengen en houden wij uw auto in absolute topconditie.
           </p>
-          <ul class="space-y-3 mb-8 inline-block text-left">
+
+          <ul class="space-y-3 mb-9">
             <li class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Binnen een uur ter plaatse bij spoed</span>
+              <span class="w-2 h-2 bg-[#c5b69a] shrink-0" style="outline: 1px solid rgba(197,182,154,0.4); outline-offset: 2px;"></span>
+              <span class="text-sm sm:text-base text-[#f4f2ee]">Meerstaps lakcorrectie op basis van nauwkeurige lakdiktemeting</span>
             </li>
             <li class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Gecertificeerde vakmensen, geen onderaannemers</span>
+              <span class="w-2 h-2 bg-[#c5b69a] shrink-0" style="outline: 1px solid rgba(197,182,154,0.4); outline-offset: 2px;"></span>
+              <span class="text-sm sm:text-base text-[#f4f2ee]">Exclusieve keramische SiO₂-coatings voor lak, velgen en glas</span>
             </li>
             <li class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Duidelijke maatwerkofferte, geen verrassingen</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-              <span class="font-semibold text-sm sm:text-base text-white">Ook 's avonds, 's nachts en in weekenden</span>
+              <span class="w-2 h-2 bg-[#c5b69a] shrink-0" style="outline: 1px solid rgba(197,182,154,0.4); outline-offset: 2px;"></span>
+              <span class="text-sm sm:text-base text-[#f4f2ee]">Persoonlijke aandacht in onze geconditioneerde studio in Monster</span>
             </li>
           </ul>
-          <div class="w-full flex justify-start items-start text-left self-start">
-            <div class="scale-[0.62] origin-left bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 max-w-xs">
-              <div class="flex items-center gap-1 mb-1.5">
-                {[0,1,2,3,4].map(() => <Icon name="star" class="w-4 h-4 text-amber-400" />)}
-              </div>
-              <p class="text-white font-bold text-sm">Klantbeoordeling</p>
-              <p class="text-gray-300 text-xs">5,0 op 5 — op basis van tevreden klanten in Parkstad</p>
+
+          <div class="border border-[#393b39] bg-[#141515]/85 p-5 max-w-md">
+            <div class="flex items-center gap-1 mb-2">
+              {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="w-4 h-4 text-[#c5b69a]" />)}
             </div>
+            <p class="text-sm text-[#f4f2ee] leading-relaxed mb-3">"Wat een resultaat. Thijs heeft passie voor het vak en behandelt de auto tot in het kleinste detail zodat hij er als nieuw uitziet."</p>
+            <span class="editorial-kicker">5,0 / 5,0 KLANTWAARDERING · MONSTER &amp; WESTLAND</span>
           </div>
         </div>
 
-        <div class="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto" id="lead-form">
+        <div class="lg:col-span-5 w-full max-w-md mx-auto lg:mx-0 lg:ml-auto" id="lead-form">
           <LeadForm />
         </div>
       </div>
     </div>
   </section>
 
-  {/* USP STRIP */}
-  <section class="relative z-20 -mt-12 lg:-mt-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto bg-brand-dark rounded-3xl shadow-2xl border border-white/10 px-6 py-8 lg:px-10 lg:py-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        {usps.map((u) => (
-          <div class="lg:flex lg:items-start lg:gap-4 text-center lg:text-left">
-            <span class="w-12 h-12 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center mx-auto lg:mx-0 mb-3 lg:mb-0 shrink-0">
-              <Icon name={u.icon} class="w-6 h-6" />
-            </span>
-            <div>
-              <p class="font-extrabold text-white text-base mb-1">{u.title}</p>
-              <p class="text-sm text-gray-400 leading-snug">{u.subtext}</p>
-            </div>
+  {/* SECTIE 2 — STUDIO FILOSOFIE & KERNWAARDEN */}
+  <section id="filosofie" class="bg-[#191b1b] border-y border-[#393b39] py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 pb-12 mb-12 border-b border-[#393b39]">
+        <div class="lg:col-span-4">
+          <span class="editorial-kicker">01 / ONZE FILOSOFIE</span>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="text-3xl lg:text-5xl mb-6">De aandacht die uw auto <em class="editorial-serif">verdient.</em></h2>
+          <p class="text-[#bebfba] max-w-2xl leading-relaxed">
+            Detailing is voor ons geen schoonmaakbeurt, maar een vak. Wij werken uitsluitend met gecertificeerde producten, nauwkeurige lakdiktemeting en een ongekende aandacht voor detail. Geen haastwerk, geen compromissen — alleen het hoogst haalbare resultaat, elke keer opnieuw.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#393b39] border border-[#393b39]">
+        {usps.map((u, i) => (
+          <div class="bg-[#141515] p-7">
+            <span class="text-[11px] font-bold tracking-[0.2em] text-[#8e8f8a]">0{i + 1}</span>
+            <span class="mt-4 mb-4 w-10 h-10 flex items-center justify-center bg-[#222323] text-[#c5b69a]"><Icon name={u.icon} class="w-5 h-5" /></span>
+            <p class="text-[#f4f2ee] font-bold text-base mb-1.5">{u.title}</p>
+            <p class="text-sm text-[#bebfba] leading-relaxed">{u.subtext}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  {/* SPECIALISATIES */}
-  <section class="py-24 lg:py-28 bg-white">
+  {/* SECTIE 3 — SPECIALISATIES */}
+  <section id="specialisaties" class="bg-[#141515] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Onze expertises
-        </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Onze <span class="text-brand-primary">specialisaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Zes vakgebieden waar wij dagelijks op topniveau in excelleren — van spoedlekkage tot complete badkamerrenovatie.</p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="editorial-kicker mb-5">02 / SPECIALISATIES</span>
+          <h2 class="text-3xl lg:text-5xl">Zes kerndisciplines. <em class="editorial-serif">Eén standaard.</em></h2>
+        </div>
+        <p class="text-[#bebfba] max-w-md leading-relaxed text-sm lg:text-base">
+          Zes vakgebieden waar wij dagelijks op topniveau in excelleren — van precisie-lakcorrectie tot complete interieurvernieuwing in fabrieksstaat.
+        </p>
       </div>
-      <div class="flex flex-wrap justify-center gap-8">
-        {specializations.map((spec) => (
-          <a href={`/diensten/${spec.slug}`} class="group flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[380px] bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:border-brand-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left no-underline">
-            <div class="relative h-48 w-full overflow-hidden bg-gray-100">
-              <img src={spec.image} alt={spec.imageAlt} width="640" height="384" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {specializations.map((spec, i) => (
+          <a href="/#lead-form" class="group flex flex-col bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline">
+            <div class="aspect-[16/10] overflow-hidden bg-[#191b1b]">
+              <img src={spec.image} alt={spec.imageAlt} width="800" height="500" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <h3 class="font-extrabold text-xl mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">{spec.name}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed flex-1">{spec.desc}</p>
-              <span class="mt-5 pt-4 border-t border-gray-100 inline-flex items-center gap-2 font-bold text-sm text-brand-primary">
-                Meer informatie
-                <Icon name="arrowRight" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <span class="text-[10px] font-semibold tracking-[0.2em] text-[#8e8f8a] uppercase mb-3">0{i + 1} / SPECIALISATIE</span>
+              <h3 class="text-xl text-[#f4f2ee] font-normal tracking-tight mb-3">{spec.name}</h3>
+              <p class="text-sm text-[#bebfba] leading-relaxed flex-1">{spec.desc}</p>
+              <span class="mt-6 pt-4 border-t border-[#393b39] text-[11px] uppercase tracking-[0.14em] text-[#c5b69a] flex items-center justify-between">
+                INFORMEER NAAR DEZE BEHANDELING
+                <span>↗</span>
               </span>
             </div>
           </a>
@@ -151,92 +153,94 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
     </div>
   </section>
 
-  {/* DIENSTEN (CATEGORIEËN) */}
-  <section id="alle-diensten" class="py-24 lg:py-28 bg-[#f8fafc]">
+  {/* SECTIE 4 — SIGNATURE DETAIL FEATURE SPLIT */}
+  <section id="signature-detail" class="grid lg:grid-cols-12 bg-[#202020] border-b border-[#393b39] min-h-[480px]">
+    <div class="lg:col-span-5 p-10 sm:p-14 lg:p-20 flex flex-col justify-center">
+      <span class="editorial-kicker mb-5">HET MEEST COMPLETE PAKKET</span>
+      <h2 style="font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 4.2vw, 72px); line-height: 1.02; letter-spacing: -0.04em;">
+        Signature<br /><em class="editorial-serif">Detail.</em>
+      </h2>
+      <p class="text-sm text-[#d0cfca] leading-[1.8] my-6">
+        Onze meest uitgebreide behandeling voor ultieme perfectie en duurzame bescherming. De lak wordt middels een meerstaps polijstproces tot in detail gecorrigeerd, waarna lakwerk, velgen en beglazing worden verzegeld met een hoogwaardige keramische coating.
+      </p>
+      <a href="/#lead-form" class="btn-gold self-start">VRAAG ADVIES AAN ↗</a>
+    </div>
+    <div class="lg:col-span-7 relative min-h-[300px] bg-[#191b1b] border-t lg:border-t-0 lg:border-l border-[#393b39]">
+      <img src="/signature-detail.webp" alt="Signature Detail keramische lakverzegeling bij Thijs Detailing" width="1000" height="680" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+    </div>
+  </section>
+
+  {/* SECTIE 5 — ALLE BEHANDELINGEN MET FILTER */}
+  <section id="alle-diensten" class="bg-[#141515] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Alle diensten
-        </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Alles voor uw <span class="text-brand-primary">installaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van lekkage tot leidingwerk: elke klus wordt door eigen vakmensen uitgevoerd. Klik op een categorie voor alle diensten.</p>
+      <div class="mb-14">
+        <span class="editorial-kicker mb-5">03 / BEHANDELINGEN INDEX</span>
+        <h2 class="text-3xl lg:text-5xl">Compleet overzicht van <em class="editorial-serif">behandelingen.</em></h2>
       </div>
-      <div id="diensten-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+
+      <div id="diensten-filters" class="flex flex-wrap gap-2 mb-10">
         {serviceCategories.map((cat, idx) => (
           <button
             type="button"
             data-filter={cat.slug}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white text-gray-600 border-slate-200 hover:border-brand-primary hover:text-brand-primary aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
+            class="diensten-pill border border-[#393b39] bg-[#1c1d1d] text-[#bebfba] px-4 py-3 text-xs uppercase tracking-[0.12em] font-semibold hover:border-[#c5b69a] hover:text-[#f4f2ee] aria-pressed:bg-[#c5b69a] aria-pressed:text-[#171717] aria-pressed:border-[#c5b69a] transition-colors cursor-pointer"
           >
-            <Icon name={cat.icon} class="w-4 h-4" />
-            {cat.name}
-            <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 text-gray-500 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.filter((s) => s.category === cat.slug).length}</span>
+            {cat.name} ({services.filter((s) => s.category === cat.slug).length})
           </button>
         ))}
         <button
           type="button"
           data-filter="all"
           aria-pressed="false"
-          class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white text-gray-600 border-slate-200 hover:border-brand-primary hover:text-brand-primary aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
+          class="diensten-pill border border-[#393b39] bg-[#1c1d1d] text-[#bebfba] px-4 py-3 text-xs uppercase tracking-[0.12em] font-semibold hover:border-[#c5b69a] hover:text-[#f4f2ee] aria-pressed:bg-[#c5b69a] aria-pressed:text-[#171717] aria-pressed:border-[#c5b69a] transition-colors cursor-pointer"
         >
-          Alle diensten
-          <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 text-gray-500 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.length}</span>
+          Alle behandelingen ({services.length})
         </button>
       </div>
 
       <div id="diensten-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {services.map((s) => {
-          return (
-            <a
-              href={`/diensten/${s.slug}`}
-              data-category={s.category}
-              class={`diensten-card group flex items-center gap-4 p-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-primary hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline${s.category === initialCategory.slug ? '' : ' hidden'}`}
-            >
-              <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+        {services.map((s) => (
+          <a
+            href="/#lead-form"
+            data-category={s.category}
+            class:list={['diensten-card group flex items-start justify-between gap-4 p-5 bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline', s.category !== initialCategory.slug ? 'hidden' : '']}
+          >
+            <span class="flex items-start gap-4 min-w-0">
+              <span class="w-10 h-10 flex items-center justify-center shrink-0 bg-[#141515] border border-[#393b39] text-[#c5b69a]">
                 <Icon name={s.icon} class="w-5 h-5" />
               </span>
-              <span class="flex-1 min-w-0">
-                <span class="block font-extrabold text-[15px] text-text-dark group-hover:text-brand-primary transition-colors leading-snug">{s.name}</span>
-                {s.shortDesc && <span class="block text-xs text-gray-500 mt-1 truncate">{s.shortDesc}</span>}
+              <span class="min-w-0">
+                <span class="block text-[15px] text-[#f4f2ee] group-hover:text-[#c5b69a] transition-colors leading-snug">{s.name}</span>
+                {s.shortDesc && <span class="block text-xs text-[#bebfba] mt-1 leading-relaxed">{s.shortDesc}</span>}
               </span>
-              <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-brand-tint text-gray-400 group-hover:text-brand-primary flex items-center justify-center shrink-0 transition-all">
-                <Icon name="arrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </a>
-          );
-        })}
+            </span>
+            <span class="text-[#5c5e59] group-hover:text-[#c5b69a] transition-colors shrink-0">↗</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  {/* WERKGEBIED */}
-  <section id="werkgebied" class="py-24 lg:py-28 bg-white">
+  {/* SECTIE 6 — STUDIO & WERKGEBIED */}
+  <section id="werkgebied" class="bg-[#191b1b] py-24 lg:py-28 border-b border-[#393b39]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Ons werkgebied
-        </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en heel Parkstad</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van Heerlen tot Sittard en van Vaals tot Brunssum: onze monteurs zijn dag en nacht snel ter plaatse.</p>
+      <div class="mb-14">
+        <span class="editorial-kicker mb-5">04 / STUDIO &amp; REGIO</span>
+        <h2 class="text-3xl lg:text-5xl">Studio in Monster. <em class="editorial-serif">Westland &amp; Zuid-Holland.</em></h2>
       </div>
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
         <div class="lg:col-span-5">
-          <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van ABC Loodgieter">
-            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Heerlen en Parkstad">
+          <div id="werkgebied-map" class="wg-local-map" aria-label="Kaart van het werkgebied van Thijs Detailing rond Monster en het Westland">
+            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Monster, Westland en Zuid-Holland">
               <defs>
                 <pattern id="wg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                   <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="1" />
                 </pattern>
-                <linearGradient id="wg-land" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f8fbff" />
-                  <stop offset="1" stop-color="#e7f0fb" />
-                </linearGradient>
               </defs>
-              <rect width="600" height="460" fill="url(#wg-land)" />
-              <rect width="600" height="460" fill="url(#wg-grid)" opacity=".45" />
+              <rect width="600" height="460" fill="#191b1b" />
+              <rect width="600" height="460" fill="url(#wg-grid)" opacity=".5" />
               <path class="wg-map-contour" d="M-40 118 C80 54 132 134 226 102 S370 44 458 92 S560 142 640 92" />
               <path class="wg-map-contour" d="M-30 348 C74 284 128 382 236 330 S388 262 470 324 S556 378 636 314" />
               <path class="wg-map-road" d="M48 404 C132 324 144 218 228 168 S356 128 432 62" />
@@ -245,19 +249,19 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
               <path class="wg-map-river" d="M478 -20 C430 72 458 126 432 196 S468 316 418 480" />
               <circle cx="302" cy="230" r="112" class="wg-map-radius wg-map-radius-outer" />
               <circle cx="302" cy="230" r="68" class="wg-map-radius wg-map-radius-inner" />
-              <text x="28" y="38" class="wg-map-caption">REGIO PARKSTAD</text>
-              <text x="28" y="58" class="wg-map-subcaption">Lokale service &amp; spoedhulp</text>
+              <text x="28" y="38" class="wg-map-caption">REGIO ZUID-HOLLAND</text>
+              <text x="28" y="58" class="wg-map-subcaption">STUDIO MONSTER &amp; WESTLAND</text>
             </svg>
 
             {locations.map((loc) => {
-              const isHQ = loc.slug === 'heerlen';
+              const isHQ = loc.slug === 'monster';
               return (
                 <a
-                  href={`/locaties/${loc.slug}`}
+                  href="/#lead-form"
                   data-map-pin={loc.slug}
                   class:list={['wg-local-pin', { 'wg-local-pin--hq': isHQ }]}
                   style={mapPosition(loc)}
-                  aria-label={`${loc.name}, aanrijtijd ${arrivalBySlug[loc.slug]}`}
+                  aria-label={`${loc.name}, reistijd ${arrivalBySlug[loc.slug]}`}
                 >
                   {isHQ && <span class="wg-local-halo"></span>}
                   <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
@@ -271,210 +275,163 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
 
             <div class="wg-local-legend">
               <span class="wg-local-legend-dot"></span>
-              <span>Eigen monteurs in de regio</span>
+              <span>Studio Monster — actief in de hele regio</span>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7">
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
-            {locations.map((loc) => (
-              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] rounded-xl border border-gray-100 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
-                <span class="w-8 h-8 rounded-lg bg-white group-hover:bg-brand-primary text-brand-primary group-hover:text-white shadow-2xs flex items-center justify-center shrink-0 transition-colors">
-                  <Icon name="mapPin" class="w-4 h-4" />
-                </span>
-                <span class="truncate group-hover:text-brand-primary transition-colors">{loc.name}</span>
+        <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <a href="/#lead-form" data-loc-slug="monster" class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
+              <span class="w-8 h-8 flex items-center justify-center shrink-0 bg-[#222323] text-[#c5b69a]"><Icon name="mapPin" class="w-4 h-4" /></span>
+              <span class="truncate">{company.city} — Studio</span>
+            </a>
+            {locations.filter((l) => l.slug !== 'monster').map((loc) => (
+              <a href="/#lead-form" data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#393b39] hover:border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
+                <span class="w-8 h-8 flex items-center justify-center shrink-0 bg-[#222323] text-[#c5b69a]"><Icon name="mapPin" class="w-4 h-4" /></span>
+                <span class="truncate">{loc.name}</span>
               </a>
             ))}
+          </div>
+
+          <div class="bg-[#141515] border border-[#393b39] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="editorial-kicker mb-2">BEZOEK ONZE STUDIO OP AFSPRAAK</span>
+              <p class="text-[#f4f2ee] text-base font-semibold">{company.address}, {company.postalCode} {company.city} — {company.region}</p>
+            </div>
+            <a href="/#lead-form" class="btn-outline-editorial shrink-0">AFSPRAAK INPLANNEN ↗</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  {/* GALERIJ */}
-  <section class="py-24 lg:py-28 bg-brand-dark">
+  {/* SECTIE 7 — PROJECTEN PORTFOLIO CARROUSEL */}
+  <section id="projecten" class="bg-[#141515] py-24 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-primary/20 text-brand-primary border border-brand-primary/30">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Ons werk
-        </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Recent uitgevoerde <span class="text-brand-primary">projecten</span></h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Een blik op het vakwerk van onze monteurs: strak afgewerkt, duurzaam en met oog voor detail.</p>
+      <div class="flex items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="editorial-kicker mb-5">05 / PORTFOLIO</span>
+          <h2 class="text-3xl lg:text-5xl">Projecten in <em class="editorial-serif">beeld.</em></h2>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="gallery-prev" class="w-11 h-11 border border-[#393b39] bg-[#1c1d1d] hover:border-[#c5b69a] text-[#f4f2ee] flex items-center justify-center transition-colors" aria-label="Vorige projecten">
+            <Icon name="chevronLeft" class="w-5 h-5" />
+          </button>
+          <button type="button" id="gallery-next" class="w-11 h-11 border border-[#393b39] bg-[#1c1d1d] hover:border-[#c5b69a] text-[#f4f2ee] flex items-center justify-center transition-colors" aria-label="Volgende projecten">
+            <Icon name="chevronRight" class="w-5 h-5" />
+          </button>
+        </div>
       </div>
-      <div class="relative overflow-hidden rounded-2xl" id="gallery-slider">
-        <div class="flex gap-4 transition-transform duration-500 ease-in-out" id="gallery-track">
+
+      <div id="gallery-slider" class="relative overflow-hidden">
+        <div id="gallery-track" class="flex gap-4 transition-transform duration-500 ease-in-out">
           {[...galleryImages, ...galleryImages].map((img, i) => (
-            <div class="flex-shrink-0 rounded-2xl overflow-hidden aspect-video bg-white/5" style="width: calc(33.333% - 11px);">
+            <div class="gallery-slide flex-shrink-0 overflow-hidden aspect-video bg-[#191b1b]">
               <img src={img.src} alt={img.alt} width="800" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover" />
             </div>
           ))}
         </div>
-        <button type="button" id="gallery-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Vorige afbeelding">
-          <Icon name="chevronLeft" class="w-5 h-5" />
-        </button>
-        <button type="button" id="gallery-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Volgende afbeelding">
-          <Icon name="chevronRight" class="w-5 h-5" />
-        </button>
-        <div class="flex justify-center gap-2 mt-7" id="gallery-dots"></div>
       </div>
-    </div>
-  </section>
 
-  {/* BLOG */}
-  <section class="py-24 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-14 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Tips & advies
-        </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Handige tips van onze <span class="text-brand-primary">vakmensen</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies om problemen te voorkomen — geschreven door de monteurs die er elke dag mee werken.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-8" id="home-blog-grid">
-        {[
-          { placeholder: true },
-          { placeholder: true },
-          { placeholder: true },
-        ].map(() => (
-          <div class="group flex flex-col bg-[#f8fafc] rounded-2xl border border-gray-100 overflow-hidden animate-pulse">
-            <div class="aspect-video bg-gray-200"></div>
-            <div class="p-6 flex-1 flex flex-col gap-3">
-              <div class="h-4 w-20 bg-gray-200 rounded-full"></div>
-              <div class="h-5 w-3/4 bg-gray-200 rounded"></div>
-              <div class="h-4 w-full bg-gray-100 rounded"></div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="mt-12 text-center">
-        <a href="/blog" class="inline-flex items-center gap-2 font-bold px-8 py-3.5 rounded-xl border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white transition-all no-underline">
-          Alle artikelen bekijken
-          <Icon name="arrowRight" class="w-4 h-4" />
-        </a>
-      </div>
+      <div id="gallery-dots" class="flex justify-center gap-2 mt-7"></div>
     </div>
   </section>
 </Layout>
 
 <script>
-  // Gallery carousel
+  // Behandelingen-filter
   (function () {
-    const track = document.getElementById('gallery-track');
-    const slider = document.getElementById('gallery-slider');
-    const dotsWrap = document.getElementById('gallery-dots');
-    if (!track || !slider || !dotsWrap) return;
-    const total = track.children.length / 2;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
-    function slidesPerView() { return window.innerWidth < 768 ? 1 : 3; }
-    function setSlide(idx: number) {
-      current = ((idx % total) + total) % total;
-      const spv = slidesPerView();
-      const slideW = spv === 1 ? '100%' : 'calc(33.333% - 11px)';
-      const shift = spv === 1 ? current * 100 : current * (100 / 3);
-      Array.from(track.children).forEach((c) => ((c as HTMLElement).style.width = slideW));
-      track.style.transform = `translateX(-${shift}%)`;
-      Array.from(dotsWrap.children).forEach((d, i) => {
-        (d as HTMLElement).className = i === current
-          ? 'bg-brand-primary scale-125 w-2.5 h-2.5 rounded-full transition-all'
-          : 'bg-white/35 w-2.5 h-2.5 rounded-full transition-all';
-      });
-    }
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Ga naar afbeelding ' + (i + 1));
-      dot.addEventListener('click', () => { setSlide(i); restart(); });
-      dotsWrap.appendChild(dot);
-    }
-    function restart() { clearInterval(timer); timer = setInterval(() => setSlide(current + 1), 4000); }
-    document.getElementById('gallery-prev')?.addEventListener('click', () => { setSlide(current - 1); restart(); });
-    document.getElementById('gallery-next')?.addEventListener('click', () => { setSlide(current + 1); restart(); });
-    let resizeTimer: ReturnType<typeof setTimeout>;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => setSlide(current), 200); });
-    setSlide(0); restart();
-  })();
-
-  // Local map cross-highlight — no network requests, tiles or external scripts
-  (function () {
-    const cards = document.querySelectorAll<HTMLElement>('[data-loc-slug]');
-    const pins = document.querySelectorAll<HTMLElement>('[data-map-pin]');
-    if (!cards.length || !pins.length) return;
-
-    function setActive(slug: string, active: boolean) {
-      const pin = document.querySelector<HTMLElement>(`[data-map-pin="${slug}"]`);
-      const card = document.querySelector<HTMLElement>(`[data-loc-slug="${slug}"]`);
-      pin?.classList.toggle('is-active', active);
-      card?.classList.toggle('is-map-active', active);
-    }
-
-    cards.forEach((card) => {
-      const slug = card.dataset.locSlug || '';
-      card.addEventListener('mouseenter', () => setActive(slug, true));
-      card.addEventListener('mouseleave', () => setActive(slug, false));
-      card.addEventListener('focus', () => setActive(slug, true));
-      card.addEventListener('blur', () => setActive(slug, false));
-    });
-    pins.forEach((pin) => {
-      const slug = pin.dataset.mapPin || '';
-      pin.addEventListener('mouseenter', () => setActive(slug, true));
-      pin.addEventListener('mouseleave', () => setActive(slug, false));
-      pin.addEventListener('focus', () => setActive(slug, true));
-      pin.addEventListener('blur', () => setActive(slug, false));
-    });
-  })();
-
-  // Diensten filter-pills — aria-pressed state only, all 24 links stay in the DOM
-  (function () {
-    const section = document.getElementById('alle-diensten');
-    if (!section) return;
-    const pills = Array.from(section.querySelectorAll<HTMLButtonElement>('.diensten-pill'));
-    const cards = Array.from(section.querySelectorAll<HTMLElement>('.diensten-card'));
-    if (!pills.length || !cards.length) return;
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const filter = pill.dataset.filter || '';
-        pills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
+    const filters = document.querySelectorAll<HTMLButtonElement>('#diensten-filters [data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#diensten-grid .diensten-card');
+    if (!filters.length || !cards.length) return;
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.filter || 'all';
+        filters.forEach((f) => f.setAttribute('aria-pressed', f === btn ? 'true' : 'false'));
         cards.forEach((card) => {
-          const show =
-            filter === 'all' ||
-            card.dataset.category === filter;
+          const show = target === 'all' || card.dataset.category === target;
           card.classList.toggle('hidden', !show);
         });
       });
     });
   })();
 
-  // Home blog grid — fetch latest 3 posts
-  (async function () {
-    const grid = document.getElementById('home-blog-grid');
-    if (!grid) return;
-    try {
-      const res = await fetch('/blog.json');
-      if (!res.ok) return;
-      const posts = await res.json();
-      if (!Array.isArray(posts) || posts.length === 0) return;
-      const fmt = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-      grid.innerHTML = posts.slice(0, 3).map((p: any) => `
-        <a href="/blog/${p.slug}" class="group flex flex-col bg-[#f8fafc] rounded-2xl border border-gray-100 overflow-hidden hover:border-brand-primary hover:shadow-xl hover:-translate-y-1 transition-all duration-300 no-underline">
-          <div class="aspect-video overflow-hidden bg-gray-100">
-            <img src="${p.heroImage}" alt="${p.title}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='/hero-bg.webp';" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <span class="inline-flex self-start items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 bg-brand-tint text-brand-primary-dark">${p.category}</span>
-            <h3 class="font-extrabold text-lg mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">${p.title}</h3>
-            <p class="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
-            <span class="flex items-center justify-between text-sm">
-              <span class="text-gray-400 font-medium">${fmt(p.pubDate)}</span>
-              <span class="font-bold text-brand-primary">Lees meer →</span>
-            </span>
-          </div>
-        </a>`).join('');
-    } catch { /* keep placeholders */ }
+  // Map ↔ grid hover-sync
+  (function () {
+    const cards = document.querySelectorAll<HTMLElement>('[data-loc-slug]');
+    const pins = document.querySelectorAll<HTMLElement>('[data-map-pin]');
+    cards.forEach((card) => {
+      const slug = card.dataset.locSlug;
+      card.addEventListener('mouseenter', () => {
+        pins.forEach((pin) => pin.classList.toggle('is-active', pin.dataset.mapPin === slug));
+      });
+      card.addEventListener('mouseleave', () => {
+        pins.forEach((pin) => pin.classList.remove('is-active'));
+      });
+    });
+  })();
+
+  // Galerij-carrousel — oneindige lus, 1 slide mobiel / 3 op desktop
+  (function () {
+    const track = document.getElementById('gallery-track');
+    const dotsWrap = document.getElementById('gallery-dots');
+    const prev = document.getElementById('gallery-prev');
+    const next = document.getElementById('gallery-next');
+    if (!track || !dotsWrap) return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const total = galleryCount();
+    function galleryCount(): number {
+      return document.querySelectorAll('#gallery-track .gallery-slide').length / 2;
+    }
+    let current = 0;
+    let perView = 3;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const dots: HTMLElement[] = [];
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Ga naar project ' + (i + 1));
+      dot.className = 'h-1 transition-all cursor-pointer';
+      dot.addEventListener('click', () => { setSlide(i); resetTimer(); });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    }
+
+    function measure() {
+      perView = window.innerWidth < 768 ? 1 : 3;
+      slides.forEach((slide) => {
+        slide.style.width = perView === 1 ? '100%' : 'calc(33.333% - 11px)';
+      });
+      setSlide(current);
+    }
+
+    function setSlide(idx: number) {
+      current = ((idx % total) + total) % total;
+      const gap = 16;
+      const slideWidth = track.querySelector<HTMLElement>('.gallery-slide')?.offsetWidth || 0;
+      track.style.transform = `translateX(-${current * (slideWidth + gap)}px)`;
+      dots.forEach((dot, i) => {
+        dot.className = 'h-1 transition-all cursor-pointer ' + (i === current ? 'w-7 bg-[#c5b69a]' : 'w-4 bg-[#393b39]');
+      });
+    }
+
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => setSlide(current + 1), 4000);
+    }
+
+    prev?.addEventListener('click', () => { setSlide(current - 1); resetTimer(); });
+    next?.addEventListener('click', () => { setSlide(current + 1); resetTimer(); });
+
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(measure, 150);
+    });
+
+    measure();
+    resetTimer();
   })();
 </script>

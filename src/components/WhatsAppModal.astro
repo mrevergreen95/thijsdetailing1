@@ -3,13 +3,14 @@ import { company } from '@/lib/data';
 import '@/styles/globals.css';
 ---
 
-<div id="wa-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index: 10000; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
-  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 relative">
-    <button type="button" id="wa-modal-close" class="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Sluiten">
+<div id="wa-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index: 10000; background: rgba(10,10,10,0.72); backdrop-filter: blur(4px);">
+  <div class="bg-[#1c1d1d] border border-[#393b39] text-[#f4f2ee] p-7 max-w-sm w-full relative">
+    <button type="button" id="wa-modal-close" class="absolute top-3 right-3 p-1.5 text-[#8e8f8a] hover:text-[#f4f2ee] transition-colors" aria-label="Sluiten">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
-    <h3 class="font-extrabold text-lg text-text-dark pr-6">💬 Direct WhatsApp contact met de specialist</h3>
-    <p class="text-sm text-gray-500 mt-1 mb-5">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
+    <span class="editorial-kicker mb-2">DIRECT CONTACT</span>
+    <h3 class="text-lg text-[#f4f2ee] font-normal tracking-tight pr-6">Direct WhatsApp contact met de specialist</h3>
+    <p class="text-sm text-[#bebfba] mt-1 mb-5">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
     <form id="wa-modal-form">
       <div class="lf-field">
         <input placeholder=" " class="lf-input" type="text" id="wa-naam" name="wa_naam" autocomplete="name" required autofocus />
@@ -19,8 +20,8 @@ import '@/styles/globals.css';
         <input placeholder=" " class="lf-input" type="tel" id="wa-telefoon" name="wa_telefoon" autocomplete="tel" required />
         <label class="lf-label" for="wa-telefoon">Telefoonnummer</label>
       </div>
-      <p id="wa-modal-error" class="hidden mt-2.5 text-xs font-semibold text-red-600"></p>
-      <button type="submit" class="mt-4 w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold py-3.5 rounded-xl shadow-md transition-all">Start WhatsApp Gesprek 🚀</button>
+      <p id="wa-modal-error" class="hidden mt-2.5 text-xs font-semibold text-[#e0b4b4]"></p>
+      <button type="submit" class="mt-4 w-full bg-[#25D366] hover:bg-[#1fb857] text-[#141515] font-bold py-3.5 transition-colors">Start WhatsApp gesprek ↗</button>
     </form>
   </div>
 </div>
