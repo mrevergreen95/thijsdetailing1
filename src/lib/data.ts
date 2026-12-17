@@ -108,8 +108,8 @@ export const specializations = [
   {
     slug: 'exclusief-wagenpark-beheer',
     name: 'Exclusief wagenpark beheer',
-    image: '/spec-ozon.webp',
-    imageAlt: 'Exclusieve collectie sportwagens onder studioverlichting tijdens gestructureerd wagenparkbeheer',
+    image: '/spec-wagenpark-beheer.webp',
+    imageAlt: 'Rij exclusieve luxe auto&apos;s onder studiolicht tijdens gestructureerd wagenparkbeheer in de detailingstudio',
     desc: 'Structureel beheer en verzorging van exclusieve collecties en wagenparken: periodieke lakverzorging, coatingonderhoud en conditierapportage.',
   },
   {
