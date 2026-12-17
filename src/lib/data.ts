@@ -240,6 +240,8 @@ export const galleryImages = [
   { src: '/gallery-11.webp', alt: 'Donkergrijze luxe SUV met contrasterende details en verzorgde lak voor de werkplaats', width: 760, height: 506 },
   { src: '/gallery-12.webp', alt: 'Blauwe Porsche sportwagen in een donkere werkplaatsomgeving met scherpe lakreflecties', width: 760, height: 507 },
   { src: '/gallery-13.webp', alt: 'Zwarte Porsche Panamera met heldere reflecties en strak afgewerkte carrosserie buiten', width: 760, height: 506 },
+  { src: '/gallery-14.webp', alt: 'Lichtgrijze sportwagen met diepe glans en verzegelde lak na de behandeling in de studio', width: 760, height: 507 },
+  { src: '/gallery-15.webp', alt: 'Donkere auto met spiegelgladde lak en strakke gave velgen onder de inspectielampen', width: 760, height: 507 },
 ];
 
 export const usps = [
