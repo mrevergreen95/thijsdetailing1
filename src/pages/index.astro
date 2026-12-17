@@ -210,7 +210,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
         {specializations.map((spec, i) => (
           <a href={`/diensten/${spec.slug}`} class="group flex flex-col bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline">
             <div class="aspect-[16/10] overflow-hidden bg-[#191b1b]">
-              <img src={spec.image} alt={spec.imageAlt} width="800" height="500" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+              <img src={spec.image} alt={spec.imageAlt} width={spec.width} height={spec.height} loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <span class="text-[10px] font-semibold tracking-[0.2em] text-[#8e8f8a] uppercase mb-3">SPECIALISATIE</span>
