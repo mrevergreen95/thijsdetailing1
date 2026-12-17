@@ -90,6 +90,10 @@ const behandelingOptions = [
 
       {/* Stap 2: vraag 1 — voertuig */}
       <div data-step="vraag1" class="hidden">
+        <div id="lf-pakket-note" class="hidden mb-3 flex items-center gap-2 bg-[#222323] border border-[#c5b69a] px-3 py-2">
+          <Icon name="award" class="w-4 h-4 text-[#c5b69a] shrink-0" />
+          <span class="text-xs text-[#f4f2ee]">Gekozen pakket: <strong class="text-[#c5b69a]" data-pakket-name></strong></span>
+        </div>
         <h3 class="text-lg text-[#f4f2ee] font-normal tracking-tight mb-4" data-vraag1-tekst>Om welk type voertuig gaat het?</h3>
         <div class="space-y-2.5" data-vraag1-opties>
           <button type="button" data-choice="Hatchback / Sedan / Coupé" class="w-full flex items-center gap-3.5 p-3.5 bg-[#141515] border border-[#393b39] hover:border-[#c5b69a] text-left transition-colors group">
@@ -367,6 +371,12 @@ const behandelingOptions = [
         vraag3_tekst: '', vraag3_antwoord: '',
         fax_number: '',
       };
+      // Gekozen pakket uit de pakketsectie (zichtbaar als gouden keuzebalk)
+      let pendingPakket = '';
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement)?.closest?.('[data-pakket]');
+        if (el) pendingPakket = (el as HTMLElement).dataset.pakket || '';
+      });
       let compressedPhotoBase64: string | null = null;
       let selectedFileName = '';
       let lastSubmittedPayload: any = null;
@@ -695,6 +705,8 @@ const behandelingOptions = [
         qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });
         block2.classList.remove('is-open');
         block3.classList.remove('is-open');
+        const note = q('#lf-pakket-note') as HTMLElement | null;
+        if (note) { note.classList.add('hidden'); note.classList.remove('flex'); }
         fotoPreview.classList.add('hidden');
         fotoPreview.innerHTML = '';
         show('0');
@@ -708,7 +720,28 @@ const behandelingOptions = [
         if (btn) state.service = btn.dataset.serviceName || '';
       }
 
+      // Pakketkeuze: direct naar de vragen met het pakket al vastgelegd
+      function applyPakket() {
+        if (!pendingPakket || state.step !== '0') return;
+        state.flow = 'standaard';
+        state.service = pendingPakket;
+        state.serviceSlug = pendingPakket.toLowerCase().replace(/\s+/g, '-');
+        const note = q('#lf-pakket-note') as HTMLElement | null;
+        if (note) {
+          (note.querySelector('[data-pakket-name]') as HTMLElement).textContent = pendingPakket;
+          note.classList.remove('hidden');
+          note.classList.add('flex');
+        }
+        show('vraag1');
+        pendingPakket = '';
+      }
+      // Bij aankomst op de pagina met #lead-form-hash direct door
+      if (window.location.hash === '#lead-form') applyPakket();
+      window.addEventListener('hashchange', applyPakket);
+
       show('0');
+      // Pakketmeekoppeling pas na de eerste render, zodat de staat klopt
+      setTimeout(applyPakket, 0);
     }
   })();
 </script>
