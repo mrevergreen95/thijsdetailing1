@@ -111,10 +111,9 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#393b39] border border-[#393b39]">
-        {usps.map((u, i) => (
+        {usps.map((u) => (
           <div class="bg-[#141515] p-7">
-            <span class="text-[11px] font-bold tracking-[0.2em] text-[#8e8f8a]">0{i + 1}</span>
-            <span class="mt-4 mb-4 w-10 h-10 flex items-center justify-center bg-[#222323] text-[#c5b69a]"><Icon name={u.icon} class="w-5 h-5" /></span>
+            <span class="mb-4 w-10 h-10 flex items-center justify-center bg-[#222323] text-[#c5b69a]"><Icon name={u.icon} class="w-5 h-5" /></span>
             <p class="text-[#f4f2ee] font-bold text-base mb-1.5">{u.title}</p>
             <p class="text-sm text-[#bebfba] leading-relaxed">{u.subtext}</p>
           </div>
@@ -147,8 +146,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
             {pkg.featured && (
               <span class="absolute top-0 right-0 -translate-y-1/2 bg-[#c5b69a] text-[#171717] text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1">Meest gekozen</span>
             )}
-            <span class="text-[11px] font-bold tracking-[0.2em] text-[#8e8f8a]">{pkg.number}</span>
-            <h3 class="mt-3 text-xl text-[#f4f2ee] font-normal tracking-tight">{pkg.name}</h3>
+            <h3 class="text-xl text-[#f4f2ee] font-normal tracking-tight">{pkg.name}</h3>
             <p class="mt-1.5 text-xs text-[#8e8f8a] leading-snug min-h-[2.5rem]">{pkg.seoTitle}</p>
             <p class="mt-4 pt-4 border-t border-[#393b39]">
               <span class="text-xs text-[#bebfba]">vanaf</span>

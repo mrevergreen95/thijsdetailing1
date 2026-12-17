@@ -134,7 +134,6 @@ export const specializations = [
 ];
 
 export interface TreatmentPackage {
-  number: string;
   name: string;
   seoTitle: string;
   price: string;
@@ -145,7 +144,6 @@ export interface TreatmentPackage {
 
 export const packages: TreatmentPackage[] = [
   {
-    number: '01',
     name: 'Refresh',
     seoTitle: '1-staps polijsten & interieurverzorging Monster',
     price: 'vanaf € 300',
@@ -158,7 +156,6 @@ export const packages: TreatmentPackage[] = [
     ],
   },
   {
-    number: '02',
     name: 'Enhance',
     seoTitle: 'Meerstaps polijsten & lakherstel Westland',
     price: 'vanaf € 425',
@@ -171,7 +168,6 @@ export const packages: TreatmentPackage[] = [
     ],
   },
   {
-    number: '03',
     name: 'Refine',
     seoTitle: 'Complexe detailing & interieurreiniging Zuid-Holland',
     price: '€ 550',
@@ -184,7 +180,6 @@ export const packages: TreatmentPackage[] = [
     ],
   },
   {
-    number: '04',
     name: 'Keramische Coating',
     seoTitle: 'SiO₂ keramische coating lak, velgen & glas',
     price: 'Prijs op aanvraag',
@@ -197,7 +192,6 @@ export const packages: TreatmentPackage[] = [
     ],
   },
   {
-    number: '05',
     name: 'Signature Detail',
     seoTitle: 'Maximale lakcorrectie & coating Zuid-Holland',
     price: 'Prijs op aanvraag',
