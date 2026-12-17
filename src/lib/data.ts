@@ -227,42 +227,19 @@ export const locations: Location[] = [
 ];
 
 export const galleryImages = [
-  {
-    src: '/gallery-1.webp',
-    alt: 'Vers gepolijste achterzijde van een Porsche 911 met spiegelende lakreflectie in een donkere detailingstudio',
-    width: 800,
-    height: 450,
-  },
-  {
-    src: '/gallery-2.webp',
-    alt: 'Voorsplitser en LED-koplampdetail van een McLaren met perfect afgewerkte hoogglans lak',
-    width: 800,
-    height: 450,
-  },
-  {
-    src: '/gallery-3.webp',
-    alt: 'Keramische coating die uithardt op een donkere metallic motorkap onder studiolicht',
-    width: 800,
-    height: 450,
-  },
-  {
-    src: '/gallery-4.webp',
-    alt: 'Met de hand gestikt lederen stuurwiel en alcantara cockpit tijdens interieurdetailing',
-    width: 800,
-    height: 450,
-  },
-  {
-    src: '/gallery-5.webp',
-    alt: 'Glanzwart gesmede velg met keramische remklauw na dieptereiniging en coating',
-    width: 800,
-    height: 450,
-  },
-  {
-    src: '/gallery-6.webp',
-    alt: 'Macro-opname van waterparels op een hydrofobe keramisch gecoate motorkap',
-    width: 800,
-    height: 450,
-  },
+  { src: '/gallery-1.webp', alt: 'Zwarte BMW voor de detailingstudio met diepe glans en heldere koplampen na professionele lakverzorging', width: 760, height: 1140 },
+  { src: '/gallery-2.webp', alt: 'Witte Porsche 911 in de detailingstudio onder lange inspectielampen met strak afgewerkte lak', width: 760, height: 507 },
+  { src: '/gallery-3.webp', alt: 'Rode Ferrari met hoogglans lak en klassieke lijnen buiten de detailingstudio', width: 760, height: 507 },
+  { src: '/gallery-4.webp', alt: 'Oranje BMW coupé met spiegelende lak naast de werkplaats na nauwkeurige detailing', width: 760, height: 507 },
+  { src: '/gallery-5.webp', alt: 'Groene Porsche met diepe glans en contrasterende velgen voor een moderne bedrijfspui', width: 760, height: 507 },
+  { src: '/gallery-6.webp', alt: 'Zilverkleurige Porsche 911 Turbo in zijaanzicht met strak uitgelijnde carrosserielijnen', width: 760, height: 507 },
+  { src: '/gallery-7.webp', alt: 'Grijze Porsche cabriolet met verzorgde lak en donkere velgen op het buitenterrein', width: 760, height: 507 },
+  { src: '/gallery-8.webp', alt: 'Groene Porsche van achteren met egale reflectie in de lak en heldere achterlichtsignatuur', width: 760, height: 507 },
+  { src: '/gallery-9.webp', alt: 'Zilveren McLaren sportwagen voor een bedrijfsgebouw met strak afgewerkt front', width: 760, height: 1140 },
+  { src: '/gallery-10.webp', alt: 'Zwarte Porsche met glanzende lak en lichtelementen voor de moderne detailinglocatie', width: 760, height: 506 },
+  { src: '/gallery-11.webp', alt: 'Donkergrijze luxe SUV met contrasterende details en verzorgde lak voor de werkplaats', width: 760, height: 506 },
+  { src: '/gallery-12.webp', alt: 'Blauwe Porsche sportwagen in een donkere werkplaatsomgeving met scherpe lakreflecties', width: 760, height: 507 },
+  { src: '/gallery-13.webp', alt: 'Zwarte Porsche Panamera met heldere reflecties en strak afgewerkte carrosserie buiten', width: 760, height: 506 },
 ];
 
 export const usps = [

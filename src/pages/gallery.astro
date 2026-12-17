@@ -1,0 +1,68 @@
+---
+import { company, galleryImages } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/globals.css';
+
+const title = `Gallery met exclusieve auto's | ${company.name}`;
+const description = 'Bekijk recente detailingprojecten van Thijs Detailing in Monster: exclusieve auto’s, diepe lakglans en hoogwaardige afwerking in beeld. Bekijk de gallery.';
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Gallery', href: '/gallery' },
+];
+---
+
+<Layout title={title} description={description} keywords="detailing projecten Monster, auto gallery Westland, Porsche detailing, car detailing portfolio Zuid-Holland" breadcrumbs={breadcrumbs}>
+  <main>
+    <section class="border-b border-[#393b39] bg-[#191b1b] py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="editorial-kicker mb-5">GALLERY</span>
+          <h1 class="text-4xl lg:text-6xl">Werk in <em class="editorial-serif">beeld.</em></h1>
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#bebfba] lg:text-lg">
+            Een selectie van recente auto’s die in en rond onze detailingstudio in Monster zijn behandeld. Van lakcorrectie en keramische bescherming tot de laatste inspectie in natuurlijk licht.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#141515] py-16 lg:py-24" aria-labelledby="gallery-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex items-end justify-between gap-6">
+          <div>
+            <span class="editorial-kicker mb-4">RECENTE PROJECTEN</span>
+            <h2 id="gallery-heading" class="text-3xl lg:text-5xl">Lak, licht en <em class="editorial-serif">karakter.</em></h2>
+          </div>
+          <a href="/#lead-form" class="hidden shrink-0 btn-gold sm:inline-flex">EIGEN AUTO AANMELDEN ↗</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {galleryImages.map((image, index) => (
+            <figure class:list={[
+              'group relative overflow-hidden border border-[#393b39] bg-[#1c1d1d]',
+              index === 0 || index === 8 ? 'sm:row-span-2' : '',
+            ]}>
+              <div class="aspect-[4/3] overflow-hidden sm:aspect-[4/3]">
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111212] via-[#111212cc] to-transparent px-5 pb-4 pt-14 text-xs uppercase tracking-[0.12em] text-[#f4f2ee]">
+                Project {String(index + 1).padStart(2, '0')} · Thijs Detailing
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="mt-10 sm:hidden">
+          <a href="/#lead-form" class="btn-gold w-full">EIGEN AUTO AANMELDEN ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

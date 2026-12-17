@@ -361,7 +361,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
       <div class="flex items-end justify-between gap-6 mb-12">
         <div>
           <span class="editorial-kicker mb-5">PORTFOLIO</span>
-          <h2 class="text-3xl lg:text-5xl">Projecten in <em class="editorial-serif">beeld.</em></h2>
+          <h2 class="text-3xl lg:text-5xl">Gallery in <em class="editorial-serif">beeld.</em></h2>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
           <button type="button" id="gallery-prev" class="w-11 h-11 border border-[#393b39] bg-[#1c1d1d] hover:border-[#c5b69a] text-[#f4f2ee] flex items-center justify-center transition-colors" aria-label="Vorige projecten">
@@ -371,13 +371,14 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
             <Icon name="chevronRight" class="w-5 h-5" />
           </button>
         </div>
+        <a href="/gallery" class="hidden sm:inline-flex btn-outline-editorial shrink-0">VOLLEDIGE GALLERY ↗</a>
       </div>
 
       <div id="gallery-slider" class="relative overflow-hidden">
         <div id="gallery-track" class="flex gap-4 transition-transform duration-500 ease-in-out">
           {[...galleryImages, ...galleryImages].map((img, i) => (
             <div class="gallery-slide flex-shrink-0 overflow-hidden aspect-video bg-[#191b1b]">
-              <img src={img.src} alt={img.alt} width="800" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="w-full h-full object-cover" />
             </div>
           ))}
         </div>
