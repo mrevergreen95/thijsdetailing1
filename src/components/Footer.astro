@@ -64,15 +64,15 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="lg:col-span-2">
-        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] mb-3 text-[#f4f2ee]">Openingstijden</h3>
-        <div class="border border-[#393b39] bg-[#141515] p-3.5 mb-4 space-y-1">
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] mb-4 text-[#f4f2ee]">Openingstijden</h3>
+        <ul class="space-y-2 mb-6">
           {company.openingHours.map((h) => (
-            <p class="flex items-center justify-between gap-2 text-[11px] leading-snug">
-              <span class="text-[#bebfba]">{h.day}</span>
-              <span class={h.hours === 'Gesloten' ? 'text-[#8e8f8a]' : 'text-[#c5b69a]'}>{h.hours}</span>
-            </p>
+            <li class="flex items-baseline justify-between gap-3 text-[13px]">
+              <span class="text-[#bebfba] shrink-0">{h.day}</span>
+              <span class={h.hours === 'Gesloten' ? 'text-[#8e8f8a] text-right' : 'text-[#c5b69a] text-right'}>{h.hours}</span>
+            </li>
           ))}
-        </div>
+        </ul>
         <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] mb-3 text-[#f4f2ee]">Studio</h3>
         <ul class="space-y-2">
           <li><a href="/#pakketten" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Pakketten</a></li>

@@ -94,8 +94,8 @@ export const specializations = [
   {
     slug: 'complete-interieur-dieptereiniging',
     name: 'Complete interieur dieptereiniging',
-    image: '/spec-interieur.webp',
-    imageAlt: 'Perfect gereinigd lederen sportstuur en alcantara stoelbekleding in een donkere detailingstudio',
+    image: '/spec-interieur-detailing.webp',
+    imageAlt: 'Strak gereinigd lederen interieur met matte seatsheen en perfect uitgeligte middenconsole na dieptereiniging',
     desc: 'Stoomreiniging, diepte-extractie en lederbehandeling tot in elk stiksel en ventilatierooster voor een fris interieur in fabrieksstaat.',
   },
   {
