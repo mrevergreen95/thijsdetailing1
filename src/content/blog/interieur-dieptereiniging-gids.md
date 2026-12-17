@@ -4,6 +4,9 @@ description: 'Vet op het stuur, vlekken in de stof en zand in de naden. Hoe een 
 pubDate: 2026-01-13
 category: 'Interieur'
 heroImage: '/blog-interieur-dieptereiniging-hero.webp'
+heroImageWidth: 760
+heroImageHeight: 506
+heroImageAlt: 'Verzorgd lederen Ferrari-interieur met gereinigd dashboard, stuur en middenconsole na een dieptereiniging'
 ---
 
 Het exterieur krijgt alle aandacht, maar het interieur is wat u elke dag ziet en aanraakt. Vet op het stuur, koffievlekken in de middenconsole, zand in de stofnaden en een hemelbekleding met vingersporen: dat slijt niet alleen, het verlaagt ook het gevoel van de hele auto. Een interieur dieptereiniging brengt dat terug — en het gaat verder dan stofzuigen met een doekje.

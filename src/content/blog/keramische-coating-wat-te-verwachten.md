@@ -4,6 +4,9 @@ description: 'Een keramische coating beschermt lak, velgen en glas jarenlang. Ho
 pubDate: 2025-12-02
 category: 'Lakbescherming'
 heroImage: '/blog-keramische-coating-hero.webp'
+heroImageWidth: 760
+heroImageHeight: 428
+heroImageAlt: 'Keramische coatingverpakking naast een Porsche in de inspectiestudio van Thijs Detailing'
 ---
 
 Rond keramische coatings bestaat veel verwarring: van "te koop bij de bouwmarkt" tot "ooit geen wasbeurt meer nodig". De waarheid zit in het midden. Een coating is de beste bescherming die u op uw lak kunt aanbrengen — mits het oppervlak vooraf perfect voorbereid is en het onderhoud klopt.

@@ -51,7 +51,7 @@ const relatedServices = services.slice(0, 3);
   <article class="py-14 lg:py-16">
     <div class="max-w-3xl mx-auto px-4">
       <div class="aspect-video max-h-[420px] w-full overflow-hidden border border-[#393b39] mb-10 bg-[#222323]">
-        <img src={heroImage} alt={post.data.title} width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/hero-bg.webp';" />
+        <img src={heroImage} alt={post.data.heroImageAlt ?? `Detailfoto uit de detailingstudio van ${company.name} bij het artikel: ${post.data.title}`} width={post.data.heroImageWidth ?? 1200} height={post.data.heroImageHeight ?? 675} fetchpriority="high" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/hero-bg.webp';" />
       </div>
 
       <span class="editorial-kicker">{post.data.category}</span>

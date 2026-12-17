@@ -30,8 +30,8 @@ const fmt = (d: Date) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 
             <div class="aspect-video overflow-hidden bg-[#222323]">
               <img
                 src={post.data.heroImage ?? `/blog-${post.slug}-hero.webp`}
-                alt={post.data.title}
-                width="640" height="360" loading="lazy" decoding="async"
+                alt={post.data.heroImageAlt ?? post.data.title}
+                width={post.data.heroImageWidth ?? 640} height={post.data.heroImageHeight ?? 360} loading="lazy" decoding="async"
                 class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                 onerror="this.onerror=null;this.src='/hero-bg.webp';"
               />

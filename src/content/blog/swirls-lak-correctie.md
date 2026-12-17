@@ -4,6 +4,9 @@ description: 'Swirlkrassen maken lak dof onder zonlicht. Waar ze vandaan komen, 
 pubDate: 2025-11-18
 category: 'Lakverzorging'
 heroImage: '/blog-swirls-lak-hero.webp'
+heroImageWidth: 760
+heroImageHeight: 506
+heroImageAlt: 'Polijstmachine aan het werk op de lak van een Porsche in de detailingstudio tijdens een lakcorrectie'
 ---
 
 Wie een auto in de volle zon bekijkt, ziet vaak een spinnwebpatroon van fijne krasjes over de lak heen. Dat zijn swirls: microscopische krasjes in de blank clearcoat die het licht in alle richtingen weerkaatsen. Ze maken een technisch prima auto dof en vermoeid — en ze zijn vrijwel altijd het gevolg van verkeerd wassen, niet van rijden.
