@@ -204,6 +204,22 @@ h1, h2, h3 {
 .prose :where(strong) {
   color: #f4f2ee;
 }
+.prose {
+  --tw-prose-body: #bebfba;
+  --tw-prose-headings: #f4f2ee;
+  --tw-prose-lead: #bebfba;
+  --tw-prose-links: #c5b69a;
+  --tw-prose-bold: #f4f2ee;
+  --tw-prose-counters: #c5b69a;
+  --tw-prose-bullets: #c5b69a;
+  --tw-prose-hr: #262826;
+  --tw-prose-quotes: #f4f2ee;
+  --tw-prose-quote-borders: #c5b69a;
+  --tw-prose-captions: #8e8f8a;
+  --tw-prose-code: #f4f2ee;
+  --tw-prose-th-borders: #393b39;
+  --tw-prose-td-borders: #262826;
+}
 img.blog-inline-img {
   width: 100%;
   height: auto;

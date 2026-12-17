@@ -1,5 +1,5 @@
 ---
-import { company, locations } from '@/lib/data';
+import { company } from '@/lib/data';
 import Icon from '@/components/Icon.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import Layout from '@/layouts/Layout.astro';
@@ -45,49 +45,44 @@ const breadcrumbTrail = [
 ---
 
 <Layout title={title} description={description} keywords={keywords} ogImage={ogImage} faqs={faqs} breadcrumbs={breadcrumbTrail}>
-  <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 12px 24px;">
-    <div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-      <a href={backHref} style="color: var(--brand); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+  <div class="spl-crumbs">
+    <div class="spl-crumbs-inner">
+      <a href={backHref} class="spl-crumbs-back">
         <Icon name="chevronLeft" class="w-3.5 h-3.5" />
         {backLabel}
       </a>
-      <nav aria-label="Kruimelpad" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap;">
-        <a href="/" style="color: var(--brand); font-weight: 600;">Home</a>
-        <span>/</span>
-        <a href={midHref} style="color: var(--brand); font-weight: 600;">{midLabel}</a>
-        <span>/</span>
-        <span style="font-weight: 600; color: var(--text-dark);">{heading}</span>
+      <nav aria-label="Kruimelpad" class="spl-crumbs-nav">
+        <a href="/" class="spl-crumbs-link">Home</a>
+        <span class="spl-crumbs-sep">/</span>
+        <a href={midHref} class="spl-crumbs-link">{midLabel}</a>
+        <span class="spl-crumbs-sep">/</span>
+        <span class="spl-crumbs-current">{heading}</span>
       </nav>
     </div>
   </div>
 
-  <div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 88px;">
+  <div class="spl-wrap">
     <div class="spl-grid">
       <div>
-        {badge && (
-          <span style="display: inline-flex; align-items: center; gap: 8px; background: var(--brand-tint); color: var(--brand-dark); font-weight: 700; font-size: 12px; border-radius: 50px; padding: 6px 14px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: .05em;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand); animation: pulse 2s infinite;"></span>
-            {badge}
-          </span>
-        )}
-        <h1 style="font-weight: 800; font-size: clamp(28px, 4vw, 42px); color: var(--text-dark); line-height: 1.15; margin-bottom: 14px;">{heading}</h1>
-        {subheading && <p style="font-size: 17px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.7;">{subheading}</p>}
+        <p class="editorial-kicker">{badge ?? midLabel}</p>
+        <h1 class="spl-h1">{heading}</h1>
+        {subheading && <p class="spl-sub">{subheading}</p>}
 
         {(tocItems && tocItems.length > 0) && (
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 32px;">
-            <p style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dark); margin-bottom: 10px;">
-              <Icon name="list" class="w-4 h-4" style="color: var(--brand);" />
+          <div class="spl-toc">
+            <p class="spl-toc-title">
+              <Icon name="list" class="w-4 h-4" style="color: #c5b69a;" />
               Op deze pagina
             </p>
-            <ul style="display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 0;">
+            <ul class="spl-toc-list">
               {tocItems.map((t) => (
-                <li><a href={`#${t.id}`} style="color: var(--brand); font-size: 14px; font-weight: 600; text-decoration: none;">{t.label}</a></li>
+                <li><a href={`#${t.id}`} class="spl-toc-link">{t.label}</a></li>
               ))}
             </ul>
           </div>
         )}
 
-        <div id="spl-content">
+        <div id="spl-content" class="spl-content">
           <slot name="content" />
         </div>
 
@@ -96,35 +91,35 @@ const breadcrumbTrail = [
         </div>
 
         {faqs && faqs.length > 0 && (
-          <div style="margin-top: 48px;">
-            <h2 style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin-bottom: 20px;">Veelgestelde vragen</h2>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="spl-section">
+            <h2 class="spl-h2">Veelgestelde vragen</h2>
+            <div class="spl-faqs">
               {faqs.map((f) => (
-                <details style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden;">
-                  <summary style="padding: 16px 20px; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--text-dark);">{f.question}</summary>
-                  <div style="padding: 0 20px 16px; font-size: 15px; color: var(--text-muted); line-height: 1.7;">{f.answer}</div>
+                <details class="spl-faq">
+                  <summary class="spl-faq-q">{f.question}</summary>
+                  <div class="spl-faq-a">{f.answer}</div>
                 </details>
               ))}
             </div>
           </div>
         )}
 
-        <div style="margin-top: 48px;">
-          <h2 style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin-bottom: 20px;">Waarom kiezen voor {company.name}?</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;">
+        <div class="spl-section">
+          <h2 class="spl-h2">Waarom kiezen voor <span class="editorial-serif">{company.name}</span>?</h2>
+          <div class="spl-benefits">
             {benefits.map((b) => (
-              <div style="display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-                <span style="width: 32px; height: 32px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <Icon name="check" class="w-4 h-4" style="color: #ffffff;" />
+              <div class="spl-benefit">
+                <span class="spl-benefit-icon">
+                  <Icon name="check" class="w-4 h-4" style="color: #171717;" />
                 </span>
-                <span style="font-weight: 700; font-size: 14px; color: var(--text-dark);">{b}</span>
+                <span class="spl-benefit-text">{b}</span>
               </div>
             ))}
           </div>
         </div>
 
         {mapEmbedCity && (
-          <div style="border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 32px;">
+          <div class="spl-map">
             <iframe
               src={`https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedCity + ', Nederland')}&t=&z=12&ie=UTF8&iwloc=&output=embed`}
               width="100%" height="280" style="border: 0; display: block;" loading="lazy"
@@ -133,13 +128,13 @@ const breadcrumbTrail = [
         )}
 
         {relatedLinks && relatedLinks.length > 0 && (
-          <div style="margin-top: 48px;">
-            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">Gerelateerde diensten</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <div class="spl-section">
+            <h3 class="spl-h3">Gerelateerde diensten</h3>
+            <div class="spl-pills">
               {relatedLinks.map((l) => (
-                <a href={l.href} style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 50px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--text-dark); text-decoration: none; transition: all .2s;">
+                <a href={l.href} class="spl-pill">
                   {l.label}
-                  <Icon name="arrowRight" class="w-3.5 h-3.5" style="color: var(--brand);" />
+                  <Icon name="arrowRight" class="w-3.5 h-3.5" style="color: #c5b69a;" />
                 </a>
               ))}
             </div>
@@ -147,12 +142,12 @@ const breadcrumbTrail = [
         )}
 
         {crossSiloLinks && (
-          <div style="margin-top: 36px;">
-            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">{crossSiloLinks.title}</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <div class="spl-section">
+            <h3 class="spl-h3">{crossSiloLinks.title}</h3>
+            <div class="spl-pills">
               {crossSiloLinks.links.map((l) => (
-                <a href={l.href} style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand-tint); border: 1px solid transparent; border-radius: 50px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--brand-dark); text-decoration: none; transition: all .2s;">
-                  <Icon name="mapPin" class="w-3.5 h-3.5" />
+                <a href={l.href} class="spl-pill spl-pill--gold">
+                  <Icon name="mapPin" class="w-3.5 h-3.5" style="color: #c5b69a;" />
                   {l.label}
                 </a>
               ))}
@@ -161,14 +156,14 @@ const breadcrumbTrail = [
         )}
 
         {latestBlog && (
-          <div style="margin-top: 36px; background: linear-gradient(135deg, var(--brand-tint), #ffffff); border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div class="spl-blogcard">
             <div>
               {latestBlog.category && (
-                <p style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-dark); margin-bottom: 4px;">{latestBlog.category}</p>
+                <p class="editorial-kicker" style="margin-bottom: 6px;">{latestBlog.category}</p>
               )}
-              <p style="font-weight: 700; font-size: 16px; color: var(--text-dark);">{latestBlog.title}</p>
+              <p class="spl-blogcard-title">{latestBlog.title}</p>
             </div>
-            <a href={latestBlog.href} style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 10px; text-decoration: none; white-space: nowrap;">
+            <a href={latestBlog.href} class="btn-gold spl-blogcard-cta">
               Lees artikel
               <Icon name="arrowRight" class="w-4 h-4" />
             </a>
@@ -186,10 +181,69 @@ const breadcrumbTrail = [
 </Layout>
 
 <style is:global>
+  .spl-crumbs { background: #101111; border-bottom: 1px solid #262826; padding: 14px 24px; }
+  .spl-crumbs-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .spl-crumbs-back { color: #c5b69a; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+  .spl-crumbs-back:hover { color: #eee3cf; }
+  .spl-crumbs-nav { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8e8f8a; flex-wrap: wrap; }
+  .spl-crumbs-link { color: #c5b69a; font-weight: 600; text-decoration: none; }
+  .spl-crumbs-link:hover { color: #eee3cf; }
+  .spl-crumbs-sep { color: #4a4c4a; }
+  .spl-crumbs-current { font-weight: 600; color: #f4f2ee; }
+
+  .spl-wrap { max-width: 1280px; margin: 0 auto; padding: 56px 24px 88px; }
   .spl-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: stretch; }
   .spl-sidebar { display: block; position: relative; z-index: 2; }
   .spl-sidebar-sticky { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
-  .lead-form-card { background-color: #ffffff; }
+  .lead-form-card { background-color: #1c1d1d; border: 1px solid #393b39; }
+
+  .spl-h1 { font-size: clamp(30px, 4vw, 46px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.06; color: #f4f2ee; margin: 18px 0 16px; }
+  .spl-sub { font-size: 16px; color: #bebfba; margin-bottom: 32px; line-height: 1.7; }
+
+  .spl-toc { background: #191b1b; border: 1px solid #262826; padding: 18px 20px; margin-bottom: 36px; }
+  .spl-toc-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #f4f2ee; margin-bottom: 10px; }
+  .spl-toc-list { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 0; }
+  .spl-toc-link { color: #c5b69a; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .spl-toc-link:hover { color: #eee3cf; }
+
+  .spl-content h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 400; letter-spacing: -0.03em; color: #f4f2ee; margin: 40px 0 12px; line-height: 1.15; }
+  .spl-content h2:first-child { margin-top: 0; }
+  .spl-content h3 { font-size: 19px; font-weight: 400; color: #eee3cf; margin: 28px 0 8px; }
+  .spl-content p { color: #bebfba; font-size: 15px; line-height: 1.75; margin: 0 0 14px; }
+  .spl-content ul { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+  .spl-content li { position: relative; padding-left: 22px; color: #bebfba; font-size: 15px; line-height: 1.6; }
+  .spl-content li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 1px; background: #c5b69a; }
+
+  .spl-section { margin-top: 48px; }
+  .spl-h2 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 400; letter-spacing: -0.03em; color: #f4f2ee; margin-bottom: 20px; line-height: 1.1; }
+  .spl-h3 { font-size: 20px; font-weight: 400; letter-spacing: -0.02em; color: #f4f2ee; margin-bottom: 14px; }
+
+  .spl-faqs { display: flex; flex-direction: column; gap: 0; border-top: 1px solid #262826; }
+  .spl-faq { border-bottom: 1px solid #262826; }
+  .spl-faq-q { padding: 18px 4px; cursor: pointer; font-weight: 600; font-size: 15px; color: #f4f2ee; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: color 0.2s ease; }
+  .spl-faq-q::-webkit-details-marker { display: none; }
+  .spl-faq-q::after { content: "+"; font-size: 20px; font-weight: 400; color: #c5b69a; line-height: 1; }
+  .spl-faq[open] .spl-faq-q::after { content: "\2212"; }
+  .spl-faq-q:hover { color: #eee3cf; }
+  .spl-faq-a { padding: 0 4px 18px; font-size: 14px; color: #bebfba; line-height: 1.75; }
+
+  .spl-benefits { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; border-top: 1px solid #262826; border-left: 1px solid #262826; }
+  .spl-benefit { display: flex; align-items: center; gap: 14px; background: #1c1d1d; border-right: 1px solid #262826; border-bottom: 1px solid #262826; padding: 18px; transition: background-color 0.2s ease; }
+  .spl-benefit:hover { background: #222323; }
+  .spl-benefit-icon { width: 32px; height: 32px; background: #c5b69a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .spl-benefit-text { font-weight: 600; font-size: 13px; color: #f4f2ee; line-height: 1.5; }
+
+  .spl-map { overflow: hidden; border: 1px solid #393b39; margin-top: 32px; filter: grayscale(1) invert(0.92) contrast(0.9); }
+
+  .spl-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .spl-pill { display: inline-flex; align-items: center; gap: 8px; background: #1c1d1d; border: 1px solid #393b39; padding: 10px 18px; font-size: 13px; font-weight: 600; color: #f4f2ee; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  .spl-pill:hover { border-color: #c5b69a; background: #222323; }
+  .spl-pill--gold { border-color: #4a473e; }
+
+  .spl-blogcard { margin-top: 36px; background: #1c1d1d; border: 1px solid #393b39; border-left: 2px solid #c5b69a; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .spl-blogcard-title { font-weight: 700; font-size: 16px; color: #f4f2ee; margin: 0; }
+  .spl-blogcard-cta { white-space: nowrap; text-decoration: none; }
+
   @media (max-width: 900px) {
     .spl-grid { grid-template-columns: 1fr; }
     .spl-mobile-form { display: block; margin-top: 36px; }

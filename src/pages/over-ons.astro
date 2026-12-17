@@ -4,9 +4,10 @@ import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
-const title = `Over Ons | ${company.name} — Loodgietersbedrijf Heerlen`;
-const description = `Leer ${company.name} kennen: uw loodgietersbedrijf in Heerlen met vakmanschap, 24/7 spoedservice en garantie op al het werk. Ontdek ons verhaal en onze werkwijze.`;
-const keywords = `over loodgieter Heerlen, loodgietersbedrijf Heerlen, ABC Loodgieter, vakmanschap loodgieter Parkstad`;
+const title = `Over Ons | ${company.name} — Detailing Monster`;
+const description = `Leer ${company.name} kennen: uw detailingstudio in ${company.city} voor lakcorrectie, keramische coating en interieurverzorging met lakdiktemeting en inspectielicht.`;
+const keywords = `over Thijs Detailing, detailingstudio Monster, auto detailing Westland, lakcorrectie specialist Zuid-Holland, keramische coating Monster`;
+
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Over Ons', href: '/over-ons' },
@@ -17,25 +18,22 @@ const breadcrumbs = [
   <section class="py-16 lg:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
-          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-          Over ons
-        </span>
-        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Vakmanschap uit <span class="text-brand-primary">{company.city}</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Uw vaste loodgieter in Heerlen en heel Parkstad — persoonlijk, betrokken en altijd bereikbaar.</p>
+        <p class="editorial-kicker justify-center">Over ons</p>
+        <h1 class="font-normal text-3xl lg:text-5xl tracking-tight mt-4 mb-4 text-text-dark">Vakmanschap uit <span class="editorial-serif">{company.city}</span></h1>
+        <p class="text-text-muted text-base max-w-2xl mx-auto leading-relaxed">Uw vaste detailingstudio in {company.city} en het Westland — persoonlijk, precies en altijd op afspraak.</p>
       </div>
 
       <div class="max-w-4xl mx-auto px-4 pb-24 prose prose-lg">
         <p>
-          {company.name} is een loodgietersbedrijf uit {company.city}, geworteld in de regio Parkstad. Wat begon als een eenmanszaak met een bestelwagen en een koffer vol gereedschap, groeide uit tot een compleet installatiebedrijf dat dagelijks honderden huishoudens en bedrijven in Limburg helpt — zonder het persoonlijke karakter te verliezen.
+          {company.name} is een detailingstudio uit {company.city}, geworteld in het Westland. Wat begon als een avond en weekend-bezigheid met een polijstmachine en een emmer, groeide uit tot een volwaardige studio aan de Havenstraat waar auto’s uit de hele regio worden gecorrigeerd, gecoat en verzorgd — zonder het persoonlijke karakter te verliezen.
         </p>
         <p>
-          Onze missie is eenvoudig: <strong>degelijk loodgieterswerk waar u op kunt rekenen, zonder gedoe.</strong> Geen wachttijden van weken, geen vage beloftes en geen verrassingen op de rekening. Wat wij beloven, houden wij — en wat wij plaatsen, dat doen wij goed.
+          Onze missie is eenvoudig: <strong>eerlijk detailingwerk waar uw auto zichtbaar beter van wordt.</strong> Geen opdringerige verkoop van pakketten die uw lak niet nodig heeft, geen beloftes die niet waar te maken zijn. Wat wij adviseren, onderbouwen wij met lakdiktemeting en een inspectie onder daglichtlampen — samen met u.
         </p>
 
         <h2>Onze specialisaties</h2>
         <p>
-          Wij zijn een breed installatiebedrijf met zes kernspecialisaties: lekkages opsporen en verhelpen (met 24/7 spoedservice), verstoppingen en rioolontstopping, cv-ketelinstallatie en -onderhoud, water- en gasleidingen, sanitair- en badkamerinstallaties, en vloerverwarming met radiatoren. Elke specialisatie wordt uitgevoerd door monteurs die daar dagelijks in doorleren.
+          De studio werkt rond vier pijlers: exterieurverzorging en decontaminatie, lakcorrectie van 1-staps tot meerstaps, keramische coating op lak, velgen en glas, en interieurverzorging van extractie tot leercoating. Daarnaast werken wij voor verzamelaars en bedrijven met exclusief wagenparkbeheer en behandelingen op locatie.
         </p>
         <ul>
           {specializations.map((s) => (
@@ -45,20 +43,20 @@ const breadcrumbs = [
 
         <h2>Waarom klanten ons kiezen</h2>
         <p>
-          Onze klanten geven aan vooral waarde te hechten aan drie dingen: <strong>snelheid</strong> (bij spoed staan wij in {company.city} doorgaans binnen een uur aan de deur), <strong>vakmanschap</strong> (gecertificeerde eigen monteurs, geen onderaannemers) en <strong>duidelijkheid</strong> (een heldere maatwerkofferte vooraf, met garantie op materiaal en montage achteraf).
+          Onze klanten noemen vooral drie dingen: <strong>precisie</strong> (elke behandeling start met lakdiktemeting en inspectielicht, nooit op gevoel), <strong>eerlijkheid</strong> (als een Refresh volstaat, verkopen wij geen correctie) en <strong>continuïteit</strong> (dezelfde specialist die uw auto aanneemt, voert de behandeling ook uit — en vertelt u bij ophalen wat er is gedaan).
         </p>
 
-        <h2>Geworteld in Parkstad</h2>
+        <h2>Geworteld in het Westland</h2>
         <p>
-          Wij wonen en werken hier zelf. Vanuit {company.city} bedienen wij de hele regio: Kerkrade, Brunssum, Landgraaf, Hoensbroek, Sittard, Vaals, Simpelveld, Voerendaal, Nuth, Gulpen en alle kernen daartussen. Die lokale kennis maakt het verschil — wij kennen de woningbouw, de installaties en de mensen.
+          Wij wonen en werken hier zelf. Vanuit {company.city} bedienen wij de hele regio: ’s-Gravenzande, Naaldwijk, Wateringen, Poeldijk, De Lier, Honselersdijk, Kwintsheul, Den Haag, Delft, Maassluis, Rijswijk, Voorburg en Hoek van Holland. Die lokale kennis maakt het verschil — wij weten wat kassenstof, kustzout en pekel met een lak doen, en behandelen daar naar.
         </p>
         <p>
-          Twijfelt u of wij uw klus kunnen doen? Bel ons gerust op {company.phone} of mail naar {company.email}. Wij denken graag met u mee.
+          Twijfelt u of wij uw auto kunnen helpen? Bel ons gerust op {company.phone} of mail naar {company.email}. Wij denken graag met u mee.
         </p>
       </div>
 
       <div class="text-center pb-24">
-        <a href="/contact" class="bg-brand-primary text-white font-bold px-8 py-4 rounded-xl inline-flex items-center gap-2 hover:bg-brand-primary-dark transition-all no-underline">
+        <a href="/contact" class="btn-gold no-underline">
           Neem contact op
           <Icon name="arrowRight" class="w-4 h-4" />
         </a>
