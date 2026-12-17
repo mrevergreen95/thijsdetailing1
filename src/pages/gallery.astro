@@ -35,26 +35,18 @@ const breadcrumbs = [
           <a href="/#lead-form" class="hidden shrink-0 btn-gold sm:inline-flex">EIGEN AUTO AANMELDEN ↗</a>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryImages.map((image, index) => (
-            <figure class:list={[
-              'group relative overflow-hidden border border-[#393b39] bg-[#1c1d1d]',
-              index === 0 || index === 8 ? 'sm:row-span-2' : '',
-            ]}>
-              <div class="aspect-[4/3] overflow-hidden sm:aspect-[4/3]">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111212] via-[#111212cc] to-transparent px-5 pb-4 pt-14 text-xs uppercase tracking-[0.12em] text-[#f4f2ee]">
-                Project {String(index + 1).padStart(2, '0')} · Thijs Detailing
-              </figcaption>
+        <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          {galleryImages.map((image) => (
+            <figure class="group relative mb-4 break-inside-avoid overflow-hidden border border-[#393b39] bg-[#1c1d1d]">
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+              />
             </figure>
           ))}
         </div>
