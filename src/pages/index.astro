@@ -45,8 +45,19 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
   {/* SECTIE 1 — EDITORIAL STUDIO HERO */}
   <section id="top" class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/hero-bg.webp" alt="Donkere detailingstudio met lineaire LED-lichtreflecties over de geslepen achterzijde van een sportcoupé" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
-      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,18,18,0.92) 0%, rgba(17,18,18,0.72) 55%, rgba(17,18,18,0.88) 100%);"></div>
+      <video
+        class="w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/hero-bg.webp"
+        aria-label="Cinematic video van de detailingstudio van Thijs Detailing: lakpolijsten en keramische coating in beeld"
+      >
+        <source src="https://example284.com/wp-content/uploads/2026/12/Thijs-Detailing-cinematic-video_1080p-LinkedIn-versie-v3.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0" style="background: rgba(17,18,18,0.7);"></div>
     </div>
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-20 lg:pb-28">
