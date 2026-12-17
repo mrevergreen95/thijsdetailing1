@@ -80,7 +80,8 @@ import '@/styles/globals.css';
       </nav>
 
       <div class="flex items-center gap-3">
-        <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="hidden lg:inline-flex btn-gold">
+        <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="hidden lg:inline-flex btn-gold items-center gap-2">
+          <Icon name="phone" class="w-4 h-4" />
           DIRECT BELLEN ↗
         </button>
         <button type="button" class="lg:hidden text-[11px] uppercase tracking-[0.16em] text-[#f4f2ee] border border-[#393b39] px-3.5 py-2 hover:border-[#c5b69a] transition-colors" aria-expanded="false" aria-label="Menu openen" data-mobile-trigger>
