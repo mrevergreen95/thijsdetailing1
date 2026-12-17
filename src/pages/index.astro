@@ -183,7 +183,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {specializations.map((spec, i) => (
-          <a href="/#lead-form" class="group flex flex-col bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline">
+          <a href={`/diensten/${spec.slug}`} class="group flex flex-col bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline">
             <div class="aspect-[16/10] overflow-hidden bg-[#191b1b]">
               <img src={spec.image} alt={spec.imageAlt} width="800" height="500" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
             </div>
@@ -251,7 +251,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
       <div id="diensten-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {services.map((s) => (
           <a
-            href="/#lead-form"
+            href={`/diensten/${s.slug}`}
             data-category={s.category}
             class:list={['diensten-card group flex items-start justify-between gap-4 p-5 bg-[#1c1d1d] border border-[#393b39] hover:border-[#c5b69a] transition-colors no-underline', s.category !== initialCategory.slug ? 'hidden' : '']}
           >
@@ -306,7 +306,7 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
               const isHQ = loc.slug === 'monster';
               return (
                 <a
-                  href="/#lead-form"
+                  href={`/locaties/${loc.slug}`}
                   data-map-pin={loc.slug}
                   class:list={['wg-local-pin', { 'wg-local-pin--hq': isHQ }]}
                   style={mapPosition(loc)}
@@ -331,12 +331,12 @@ const description = 'High-end car detailing in Monster door Thijs Detailing. Spe
 
         <div class="lg:col-span-7 flex flex-col justify-between gap-6">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <a href="/#lead-form" data-loc-slug="monster" class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
+            <a href="/locaties/monster" data-loc-slug="monster" class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
               <span class="w-8 h-8 flex items-center justify-center shrink-0 bg-[#222323] text-[#c5b69a]"><Icon name="mapPin" class="w-4 h-4" /></span>
               <span class="truncate">{company.city} — Studio</span>
             </a>
             {locations.filter((l) => l.slug !== 'monster').map((loc) => (
-              <a href="/#lead-form" data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#393b39] hover:border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
+              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#141515] border border-[#393b39] hover:border-[#c5b69a] text-[#f4f2ee] text-sm font-semibold transition-colors no-underline">
                 <span class="w-8 h-8 flex items-center justify-center shrink-0 bg-[#222323] text-[#c5b69a]"><Icon name="mapPin" class="w-4 h-4" /></span>
                 <span class="truncate">{loc.name}</span>
               </a>

@@ -50,7 +50,7 @@ const year = new Date().getFullYear();
             </summary>
             <ul class="mt-2 space-y-1.5 pb-1">
               {services.filter((s) => s.category === cat.slug).map((s) => (
-                <li><a href="/#alle-diensten" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">{s.name}</a></li>
+                <li><a href={`/diensten/${s.slug}`} class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">{s.name}</a></li>
               ))}
             </ul>
           </details>
@@ -60,9 +60,9 @@ const year = new Date().getFullYear();
       <div class="lg:col-span-3">
         <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] mb-4 text-[#f4f2ee]">Werkgebied</h3>
         <div class="grid grid-cols-2 gap-x-4 gap-y-2">
-          <a href="/#werkgebied" class="text-[13px] font-bold text-[#c5b69a] hover:text-[#eee3cf] transition-colors">{company.city} — Studio</a>
+          <a href="/locaties/monster" class="text-[13px] font-bold text-[#c5b69a] hover:text-[#eee3cf] transition-colors">{company.city} — Studio</a>
           {locations.filter((l) => l.slug !== 'monster').map((l) => (
-            <a href="/#werkgebied" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">{l.name}</a>
+          <a href={`/locaties/${l.slug}`} class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">{l.name}</a>
           ))}
         </div>
       </div>
@@ -82,8 +82,8 @@ const year = new Date().getFullYear();
           <li><a href="/#pakketten" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Pakketten</a></li>
           <li><a href="/#specialisaties" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Specialisaties</a></li>
           <li><a href="/#signature-detail" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Signature Detail</a></li>
-          <li><a href="/#projecten" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Projecten</a></li>
-          <li><a href="/#lead-form" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Afspraak maken</a></li>
+          <li><a href="/blog" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Blog</a></li>
+          <li><a href="/contact" class="text-[13px] text-[#8e8f8a] hover:text-[#c5b69a] transition-colors">Afspraak maken</a></li>
         </ul>
       </div>
     </div>
