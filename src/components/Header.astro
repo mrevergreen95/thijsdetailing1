@@ -19,7 +19,7 @@ import '@/styles/globals.css';
             Behandelingen
             <Icon name="chevronDown" class="w-3.5 h-3.5 transition-transform duration-200" />
           </button>
-          <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: 640px;">
+          <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: min(640px, 90vw);">
             <div class="bg-[#1c1d1d] border border-[#393b39] p-5 max-h-[70vh] overflow-y-auto">
               <div class="grid grid-cols-2 gap-x-5">
                 {serviceCategories.map((cat) => (
@@ -58,7 +58,7 @@ import '@/styles/globals.css';
             Werkgebied
             <Icon name="chevronDown" class="w-3.5 h-3.5 transition-transform duration-200" />
           </button>
-          <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: 380px;">
+          <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: min(380px, 80vw);">
             <div class="bg-[#1c1d1d] border border-[#393b39] p-4 grid grid-cols-2 gap-1">
               <a href="/#werkgebied" class="col-span-2 flex items-center gap-2 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#c5b69a] hover:bg-[#222323] transition-colors">
                 <Icon name="mapPin" class="w-3.5 h-3.5 shrink-0" />
