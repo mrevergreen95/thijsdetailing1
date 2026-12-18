@@ -80,7 +80,7 @@ import '@/styles/globals.css';
       </nav>
 
       <div class="flex items-center gap-3">
-        <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="hidden lg:inline-flex btn-gold items-center gap-2">
+        <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="header-desktop-call hidden lg:inline-flex btn-gold items-center gap-2">
           <Icon name="phone" class="w-4 h-4" />
           DIRECT BELLEN
         </button>
@@ -158,10 +158,6 @@ import '@/styles/globals.css';
       <a href="/blog" class="block px-3 py-2.5 text-[12px] uppercase tracking-[0.14em] text-[#f4f2ee] hover:bg-[#222323] transition-colors">Blog</a>
       <a href="/contact" class="block px-3 py-2.5 text-[12px] uppercase tracking-[0.14em] text-[#f4f2ee] hover:bg-[#222323] transition-colors">Contact</a>
 
-      <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="btn-gold w-full mt-2">
-        <Icon name="phone" class="w-4 h-4" />
-        DIRECT BELLEN — {company.phone}
-      </button>
     </div>
   </div>
 </header>

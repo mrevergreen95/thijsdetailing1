@@ -109,6 +109,12 @@ h1, h2, h3 {
   color: #111212;
 }
 
+@media (max-width: 1023px) {
+  .header-desktop-call {
+    display: none !important;
+  }
+}
+
 .btn-outline-editorial {
   display: inline-flex;
   align-items: center;
