@@ -16,11 +16,12 @@
 ## Visual design & UX direction
 
 - Homepage-volgorde: Hero → USP → Pakketten (`#pakketten`) → Specialisaties (`#specialisaties`) → Behandelingen-index → Studio & Regio → Portfolio.
-- **Header-menu definitief (desktop + mobiel):** Home · Behandelingen · Pakketten · Gallery · Werkgebied · Over ons · Blog · Contact. "Gallery" verwijst nu naar de echte `/gallery`-pagina (niet meer alleen homepage-sectie).
-- **Galerij:** homepage-galerij en `/gallery`-pagina delen dezelfde 13 nieuwe foto's (centrale galerijdata). Geoptimaliseerde WebP-versies met correcte afmetingen en passende alt-teksten; responsieve grid waar elke foto zijn eigen verhouding behoudt en in kaarten netjes wordt uitgesneden. `IMG_4818.jpeg` en `IMG_1474.jpg` waren niet beschikbaar en bewust niet als gebroken links opgenomen — alsnog toevoegen zodra wel beschikbaar.
+- **Header-menu definitief (desktop + mobiel):** Home · Behandelingen · Pakketten · Gallery · Werkgebied · Over ons · Blog · Contact. "Gallery" verwijst naar de echte `/gallery`-pagina.
+- **Geen telefoon-/belknop op mobiel:** expliciete gebruikerswens — belknop volledig verwijderd uit mobiele header en uitgeklapte mobiele menu (op mobiel schermen forceer verborgen); alleen op desktop zichtbaar.
+- **Galerij:** homepage-galerij en `/gallery`-pagina delen dezelfde 13 foto's (centrale galerijdata). WebP-geoptimaliseerd, responsieve grid met eigen verhoudingen per foto, in kaarten netjes uitgesneden. `IMG_4818.jpeg` en `IMG_1474.jpg` waren niet beschikbaar — alsnog toevoegen zodra wel beschikbaar.
 - Pakketkaarten: 5 naast elkaar (desktop), groot nummer, SEO-subtitel, gouden prijsregel, checkmark-features, gouden knop naar `#lead-form`; Signature Detail donkerder vlak + gouden rand + badge.
 - Subpagina's gestyled als donkere kaarten (`#393b39`-randen), gouden checkmark-blokjes, donkere FAQ-details, breadcrumbs; leadform-sidebar behouden.
-- Specialisatiekaart "Complete interieur dieptereiniging" gebruikt foto van schone lederen sportstoelen + middenconsole (studielicht), passend bij donkere stijl.
+- Specialisatiekaart "Complete interieur dieptereiniging" gebruikt foto van schone lederen sportstoelen + middenconsole (studielicht).
 - **Footer:** openingstijden als rustige lijst (dag links, tijden rechts in goud), geen omkaderd doosje; Studio-links eronder.
 - Content-engine per pagina: `src/lib/serviceContent.ts` (20) en `src/lib/locationContent.ts` (15) met unieke SEO-titel (45–58), meta-desc (135–155), keywords, voordelen, unieke secties en 3–5 FAQ's per pagina.
 - Interne linkarchitectuur: alle kaarten, menu- en footerlinks wijzen naar echte pagina's (`/diensten/[slug]`, `/locaties/[slug]`); alleen conversie-CTA's mogen naar `/#lead-form`.
@@ -30,7 +31,7 @@
 - Stack: Astro v5 + Tailwind v4, volledig statisch, geen database; Lucide-iconen; `@/`-alias en beperkte packages volgens `.bolt/prompt`.
 - Prijzen en duur per pakket zijn door gebruiker definitief bevestigd.
 - **Les uit linkbug:** bij het aanpassen van Header/Footer/homepage-kaarten geen loop-variabelen buiten hun eigen `.map`/lus gebruiken — eerder build-fouten veroorzaakt. Verificatie via productiebuild (nu 46 pagina's, incl. `/gallery`).
-- Nieuwe galerijfoto's centraal beheren (één databron) zodat homepage- en paginagalerij synchroon blijven; uploads altijd optimaliseren naar WebP vóór gebruik op de pagina.
+- Nieuwe galerijfoto's centraal beheren (één databron) zodat homepage- en paginagalerij synchroon blijven; uploads altijd optimaliseren naar WebP vóór gebruik.
 
 ## Open questions & assumptions
 
